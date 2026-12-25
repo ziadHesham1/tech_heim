@@ -1,0 +1,15 @@
+/* Shared colors, font and border radius */
+:root {
+    --primary: #0C68F4;
+    --secondary: #F45E0C;
+
+    --background: #FFFFFF;
+    --text: #0C0C0C;
+    --border: #CBCBCB;
+
+    --success: #198754;
+    --error: #C91433;
+
+    --font-family: "Inter", sans-serif;
+    --radius: 8px;
+}
