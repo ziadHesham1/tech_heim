@@ -6,10 +6,10 @@
     <title>Document</title>
 </head>
 <body>
-    <script type="module" src="js\services\storage.service.js"></script>
-    <!-- <script type="module" src="js/services/auth.service.js"></script> -->
     <script type="module">
+        import db from "./js/services/storage.service.js";
         import { login, register } from "./js/services/auth.service.js";
+        window.db = db;
         window.register = register;
         window.login = login;
     </script>

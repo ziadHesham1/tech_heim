@@ -30,6 +30,10 @@ const haveSameKeys = (a, b) => {
   return keysA.length === keysB.length && keysA.every((key) => key in b);
 };
 
+const getDataBase = () => {
+  return JSON.parse(localStorage.database);
+};
+
 const updateDataBase = (newDataBase) => {
   localStorage.database = JSON.stringify(newDataBase);
 };
@@ -45,81 +49,77 @@ const databaseObject = {
   userPreferences: [],
 };
 
-if (!localStorage.database || !isValidJSON(localStorage.database)) {
+if (!isValidJSON(localStorage.database) || !localStorage.database) {
   updateDataBase(databaseObject);
   console.log("database created");
 } else if (!haveSameKeys(JSON.parse(localStorage.database), databaseObject)) {
-  updateDataBase(
-    JSON.stringify(
-      syncObject(JSON.parse(localStorage.database), databaseObject),
-    ),
-  );
+  updateDataBase(syncObject(JSON.parse(localStorage.database), databaseObject));
   console.log("database updated");
 }
 
-const database = {
+const database = new Proxy(databaseObject, {
   get database() {
-    return JSON.parse(localStorage.database);
+    return getDataBase();
   },
   get users() {
-    return this.database.users;
+    return getDataBase().users;
   },
   get sessions() {
-    return this.database.sessions;
+    return getDataBase().sessions;
   },
   get carts() {
-    return this.database.carts;
+    return getDataBase().carts;
   },
   get orders() {
-    return this.database.orders;
+    return getDataBase().orders;
   },
   get addedReviews() {
-    return this.database.addedReviews;
+    return getDataBase().addedReviews;
   },
   get promoCodes() {
-    return this.database.promoCodes;
+    return getDataBase().promoCodes;
   },
   get stockChanges() {
-    return this.database.stockChanges;
+    return getDataBase().stockChanges;
   },
   get userPreferences() {
-    return this.database.userPreferences;
+    return getDataBase().userPreferences;
   },
   addUser: function (user) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.users.push(user);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addSession: function (session) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.sessions.push(session);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addCart: function (cart) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.carts.push(cart);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addOrder: function (order) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.orders.push(order);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addPromoCode: function (promoCode) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.promoCodes.push(promoCode);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addStockChange: function (stockChange) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.stockChanges.push(stockChange);
     localStorage.database = JSON.stringify(newdatabase);
   },
   addUserPreferences: function (userPreferences) {
-    let newdatabase = this.database;
+    let newdatabase = getDataBase();
     newdatabase.userPreferences.push(userPreferences);
     localStorage.database = JSON.stringify(newdatabase);
   },
-};
+});
 
 export default database;

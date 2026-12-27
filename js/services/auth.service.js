@@ -2,6 +2,7 @@ import db from "./storage.service.js";
 
 const validateUser = (userdata, login = false) => {
   let users = db.users;
+  //todo تكمل
   for (let i = 0; i < users.length; i++) {
     if (users[i].username === userdata.username) {
       return login ? users[i].password === userdata.password : true;
