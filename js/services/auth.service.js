@@ -1,6 +1,8 @@
+import db from "./storage.service.js";
+
 const validateUser = (userdata, login = false) => {
-  var users = JSON.parse(localStorage.database).users;
-  for (var i = 0; i < users.length; i++) {
+  let users = db.users;
+  for (let i = 0; i < users.length; i++) {
     if (users[i].username === userdata.username) {
       return login ? users[i].password === userdata.password : true;
     }
@@ -17,9 +19,7 @@ const validatePassword = (password) => {
 
 const register = (userdata) => {
   if (!validateUser(userdata)) {
-    let newdatabase = JSON.parse(localStorage.database);
-    newdatabase.users.push(userdata);
-    localStorage.database = JSON.stringify(newdatabase);
+    db.addUser(userdata);
     alert("user registered");
   } else {
     alert("user already exists");
@@ -27,7 +27,7 @@ const register = (userdata) => {
 };
 
 const login = (userdata) => {
-  if (validateUser(userdata)) {
+  if (validateUser(userdata, true)) {
     alert("logged in");
     // create token
     // save cookies
@@ -35,3 +35,5 @@ const login = (userdata) => {
     alert("invalid login");
   }
 };
+
+export { login, register };

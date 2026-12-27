@@ -57,7 +57,7 @@ if (!localStorage.database || !isValidJSON(localStorage.database)) {
   console.log("database updated");
 }
 
-let database = {
+const database = {
   get database() {
     return JSON.parse(localStorage.database);
   },
@@ -121,3 +121,5 @@ let database = {
     localStorage.database = JSON.stringify(newdatabase);
   },
 };
+
+export default database;

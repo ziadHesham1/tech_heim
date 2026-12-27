@@ -6,7 +6,12 @@
     <title>Document</title>
 </head>
 <body>
-    <script src="js\services\storage.service.js"></script>
-    <script src="js/services/auth.service.js"></script>
+    <script type="module" src="js\services\storage.service.js"></script>
+    <!-- <script type="module" src="js/services/auth.service.js"></script> -->
+    <script type="module">
+        import { login, register } from "./js/services/auth.service.js";
+        window.register = register;
+        window.login = login;
+    </script>
 </body>
 </html>
