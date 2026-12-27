@@ -1,0 +1,7 @@
+/* Override default colors for dark mode */
+[data-theme="dark"] {
+    --background: #0D1522;
+    --text: #F9F9F9;
+    --border: #77869C;
+    color-scheme: dark;
+}

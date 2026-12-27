@@ -1,0 +1,19 @@
+{
+  "name": "tech_heim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A frontend-only electronics e-commerce website developed by a team of five ITI students.",
+  "scripts": {
+    "dev": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "build": "tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ziadHesham1/tech_heim.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

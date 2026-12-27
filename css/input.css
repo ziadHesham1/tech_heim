@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap');
+
+@import "tailwindcss";
+
+@import "./global/variables.css";
+@import "./global/theme.css";
+@import "./global/global.css" layer(base);
+
+@theme inline {
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-background: var(--background);
+    --color-foreground: var(--text);
+    --color-border: var(--border);
+    --color-success: var(--success);
+    --color-error: var(--error);
+
+    --font-sans: var(--font-family);
+    --radius-base: var(--radius);
+}
