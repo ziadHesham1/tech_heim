@@ -57,7 +57,7 @@ if (!isValidJSON(localStorage.database) || !localStorage.database) {
   console.log("database updated");
 }
 
-const database = new Proxy(databaseObject, {
+const database = {
   get database() {
     return getDataBase();
   },
@@ -120,6 +120,6 @@ const database = new Proxy(databaseObject, {
     newdatabase.userPreferences.push(userPreferences);
     localStorage.database = JSON.stringify(newdatabase);
   },
-});
+};
 
 export default database;
