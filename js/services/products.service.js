@@ -1,49 +1,49 @@
 import { request } from "./api.service.js";
 
 async function getProducts() {
-    const responses = await Promise.all([
-        request("products/category/laptops"),
-        request("products/category/smartphones"),
-        request("products/category/tablets"),
-        request("products/category/mobile-accessories")
-    ]);
+  const responses = await Promise.all([
+    request("products/category/laptops"),
+    request("products/category/smartphones"),
+    request("products/category/tablets"),
+    request("products/category/mobile-accessories"),
+  ]);
 
-    const list = responses.flatMap(response => response.products);
+  const list = responses.flatMap((response) => response.products);
 
-    console.log({list});
-    return list;
-
+  //   console.log({ list });
+  return list;
 }
 async function getProductById(id) {
-    const response = await request(`products/${id}`)
-    console.log({response});
-    return response;
+  const response = await request(`products/${id}`);
+  //   console.log({ response });
+  return response;
 }
 
 function searchProducts(products, query) {
-    const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = query.trim().toLowerCase();
 
-    const result = products.filter(product =>
-        product.title.toLowerCase().includes(normalizedQuery)
-    );
-    console.log({result});
-    return result;
-    
+  const result = products.filter((product) =>
+    product.title.toLowerCase().includes(normalizedQuery),
+  );
+  //   console.log({ result });
+  return result;
 }
 
-function filterByValues(products, property, values) {
-    
+function filterByValues(products, property, values) {}
+function sortProducts(products, sortBy) {}
 
-}
-function sortProducts(products, sortBy) { }
-
-
-const products = await getProducts()
-await getProductById(1)
- searchProducts(products, 'iphone')
- filterProducts(products, 'iphone')
-
+const products = await getProducts();
+await getProductById(1);
+searchProducts(products, "iphone");
+// filterProducts(products, "iphone");
 
 filterByValues(products, "brand", ["Apple", "Samsung"]);
 filterByValues(products, "category", ["laptops"]);
 
+export {
+  getProducts,
+  getProductById,
+  searchProducts,
+  filterByValues,
+  sortProducts,
+};

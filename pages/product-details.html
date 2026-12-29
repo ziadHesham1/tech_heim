@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <!-- <link rel="stylesheet" href="../css/pages/product-details.css" /> -->
+    <script src="../js/services/theme.service.js" defer></script>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  </head>
+  <body>
+    <main class="container w-[95%] mx-auto">
+      <nav aria-label="Breadcrumb" class="mb-7 text-sm text-gray-400">
+        <a href="#" class="hover:text-brand">Home</a>
+        <span class="mx-1">›</span>
+        <a href="#" class="hover:text-brand">Products</a>
+        <span class="mx-1">›</span>
+        <a href="#" class="border-b border-brand pb-0.5 text-brand">Laptops</a>
+      </nav>
+      <section
+        class="overview grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <!-- Product Images -->
+        <figure class="product-images">
+          <img
+            src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+            alt="Apple MacBook Pro 14 Inch Space Grey"
+            class="big-img w-full h-64 object-contain"
+          />
+
+          <figcaption class="flex gap-4 mt-6">
+            <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+              alt="MacBook front view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer border border-brand"
+            />
+
+            <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp"
+              alt="MacBook side view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
+            />
+
+            <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+              alt="MacBook keyboard view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
+            />
+          </figcaption>
+        </figure>
+
+        <!-- Product Information -->
+        <article class="product-info">
+          <header>
+            <h1 class="text-xl font-medium">
+              Apple MacBook Pro 14 Inch Space Grey
+            </h1>
+
+            <p class="mt-2">
+              <span class="bg-blue-700 text-white text-xs px-2 py-1 rounded">
+                ★ 3.65
+              </span>
+            </p>
+          </header>
+
+          <ul class="mt-5 space-y-3 text-sm text-gray-500">
+            <li>♧ In stock - 24 left</li>
+            <li>✧ 3 year warranty</li>
+            <li>♧ Ships in 2 weeks</li>
+          </ul>
+
+          <dl class="mt-8 space-y-3 text-sm">
+            <div class="flex">
+              <dt class="text-gray-500 w-28">Brand</dt>
+              <dd>Apple</dd>
+            </div>
+
+            <div class="flex">
+              <dt class="text-gray-500 w-28">Category</dt>
+              <dd>Laptops</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Purchase Information -->
+        <aside class="purchase-card">
+          <section class="border border-gray-100 shadow-sm rounded-xl p-5">
+            <header class="flex justify-between items-center">
+              <h2 class="text-lg font-semibold">$1,906.19</h2>
+              <span class="text-orange-500 text-sm">-4.69%</span>
+            </header>
+
+            <p class="text-xs text-gray-400 mt-1">Original price: $1,999.99</p>
+
+            <button
+              class="w-full bg-blue-600 text-white py-2.5 rounded-lg mt-4 hover:bg-blue-700 cursor-pointer"
+            >
+              Buy Now
+            </button>
+
+            <button
+              class="w-full border border-blue-600 text-blue-600 py-2.5 rounded-lg mt-2 hover:bg-blue-50 cursor-pointer"
+            >
+              Add to cart
+            </button>
+          </section>
+        </aside>
+      </section>
+      <div class="flex gap-8 border-b border-gray-200 px-4">
+        <a
+          href="#details"
+          class="text-blue-500 border-b-2 border-blue-500 pb-3"
+        >
+          Product Details
+        </a>
+
+        <a href="#similar" class="text-gray-600 pb-3 hover:text-blue-500">
+          Similar Products
+        </a>
+
+        <a href="#reviews" class="text-gray-600 pb-3 hover:text-blue-500">
+          Reviews
+        </a>
+      </div>
+      <section class="details"></section>
+      <section class="similar"></section>
+      <section class="reviews"></section>
+    </main>
+    <!-- <script type="module" src="../js/services/storage.service.js"></script> -->
+    <script type="module" src="../js/pages/product-details.js"></script>
+  </body>
+</html>
