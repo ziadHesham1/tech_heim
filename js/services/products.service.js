@@ -30,20 +30,21 @@ function searchProducts(products, query) {
     return result;
     
 }
-
+// multi select
 function filterByValues(products, property, values) {
-    
-
 }
+// filter by toggle
+// filter by range
+
 function sortProducts(products, sortBy) { }
 
 
-const products = await getProducts()
-await getProductById(1)
- searchProducts(products, 'iphone')
- filterProducts(products, 'iphone')
+// const products = await getProducts()
+// await getProductById(1)
+//  searchProducts(products, 'iphone')
+//  filterProducts(products, 'iphone')
 
 
-filterByValues(products, "brand", ["Apple", "Samsung"]);
-filterByValues(products, "category", ["laptops"]);
+// filterByValues(products, "brand", ["Apple", "Samsung"]);
+// filterByValues(products, "category", ["laptops"]);
 
