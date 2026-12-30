@@ -280,60 +280,52 @@
           <form id="reviewForm" class="mt-4">
             <label class="text-xs text-gray-500">Your rating</label>
             <div
-              class="my-2 flex gap-1 text-xl text-brand"
+              id="starsContainer"
+              class="w-fit my-2 flex gap-1 text-xl text-blue-600"
               role="group"
               aria-label="Choose rating"
             >
-              <button
-                type="button"
-                class="rating-star"
-                data-rating="1"
-                aria-label="1 star"
-              >
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  required
+                  name="rating"
+                  value="1"
+                  class="sr-only"
+                />
                 ☆
-              </button>
-              <button
-                type="button"
-                class="rating-star"
-                data-rating="2"
-                aria-label="2 stars"
-              >
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="2" class="sr-only" />
                 ☆
-              </button>
-              <button
-                type="button"
-                class="rating-star"
-                data-rating="3"
-                aria-label="3 stars"
-              >
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="3" class="sr-only" />
                 ☆
-              </button>
-              <button
-                type="button"
-                class="rating-star"
-                data-rating="4"
-                aria-label="4 stars"
-              >
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="4" class="sr-only" />
                 ☆
-              </button>
-              <button
-                type="button"
-                class="rating-star"
-                data-rating="5"
-                aria-label="5 stars"
-              >
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="5" class="sr-only" />
                 ☆
-              </button>
+              </label>
             </div>
             <input
+              required
               id="reviewInput"
               type="text"
               placeholder="Write your review"
-              class="w-full rounded-md border border-gray-300 px-3 py-2.5 text-xs outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+              class="w-full rounded-md border border-gray-300 px-3 py-2.5 text-xs outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
             />
             <button
               type="submit"
-              class="mt-2 w-full rounded-md border border-brand px-4 py-2.5 text-sm text-brand hover:bg-blue-50"
+              class="cursor-pointer mt-2 w-full rounded-md border border-blue-700 px-4 py-2.5 text-sm text-blue-700 text-brand hover:bg-blue-50"
             >
               Submit review
             </button>
