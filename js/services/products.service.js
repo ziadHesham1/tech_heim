@@ -1,6 +1,8 @@
 import { request } from "./api.service.js";
 import { getFinalPrice } from "../utils/format.js";
 
+
+// Product categories
 export const categories = {
     smartphones: "Smartphones",
     laptops: "Laptops",
@@ -8,15 +10,14 @@ export const categories = {
     "mobile-accessories": "Mobile Accessories"
 };
 
+
 // Get all products
 export async function getProducts() {
 
     const responses = await Promise.all(
-
         Object.keys(categories).map(key =>
             request(`products/category/${key}?limit=0`)
         )
-
     );
 
     return responses
@@ -27,19 +28,17 @@ export async function getProducts() {
         );
 }
 
+
 // Get one product
 export function getProductById(id) {
-
     return request(`products/${id}`);
 }
+
 
 // Search products
 export function searchProducts(products, query) {
 
-    const words = query
-        .toLowerCase()
-        .trim()
-        .split(/\s+/);
+    const words = query.toLowerCase().trim().split(/\s+/);
 
     return products.filter(product => {
 
@@ -53,17 +52,17 @@ export function searchProducts(products, query) {
     });
 }
 
+
 // Filter by category or brand
 export function filterByValues(products, property, values) {
 
-    if (!values.length) {
-        return products;
-    }
+    if (!values.length) return products;
 
     return products.filter(product =>
         values.includes(product[property])
     );
 }
+
 
 // Sort products
 export function sortProducts(products, sortBy) {
@@ -87,13 +86,3 @@ export function sortProducts(products, sortBy) {
         ? [...products].sort(compare[sortBy])
         : products;
 }
-/*
-const products = await getProducts()
-await getProductById(1)
- searchProducts(products, 'iphone')
- filterProducts(products, 'iphone')
-
-
-filterByValues(products, "brand", ["Apple", "Samsung"]);
-filterByValues(products, "category", ["laptops"]);*/
-

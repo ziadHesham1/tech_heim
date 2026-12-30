@@ -88,37 +88,37 @@ const database = {
   addUser: function (user) {
     let newdatabase = getDataBase();
     newdatabase.users.push(user);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addSession: function (session) {
     let newdatabase = getDataBase();
     newdatabase.sessions.push(session);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addCart: function (cart) {
     let newdatabase = getDataBase();
     newdatabase.carts.push(cart);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addOrder: function (order) {
     let newdatabase = getDataBase();
     newdatabase.orders.push(order);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addPromoCode: function (promoCode) {
     let newdatabase = getDataBase();
     newdatabase.promoCodes.push(promoCode);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addStockChange: function (stockChange) {
     let newdatabase = getDataBase();
     newdatabase.stockChanges.push(stockChange);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
   addUserPreferences: function (userPreferences) {
     let newdatabase = getDataBase();
     newdatabase.userPreferences.push(userPreferences);
-    localStorage.database = JSON.stringify(newdatabase);
+    updateDataBase(newdatabase);
   },
 };
 
