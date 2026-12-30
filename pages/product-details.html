@@ -11,12 +11,17 @@
   </head>
   <body class="bg-background text-ink">
     <main class="relative mx-auto max-w-295 px-5 py-7 sm:px-8 lg:px-10">
-      <nav aria-label="Breadcrumb" class="mb-7 text-sm text-gray-400">
-        <a href="#" class="">Home</a>
-        <span class="mx-1">›</span>
-        <a href="#" class="">Products</a>
-        <span class="mx-1">›</span>
-        <a href="#" class="border-b pb-0.5">Laptops</a>
+      <nav
+        aria-label="Breadcrumb"
+        class="flex items-center gap-1 mb-7 text-sm text-gray-400"
+      >
+        <a href="#" class="hover:text-primary">Home</a>
+        <span class="text-2xl">›</span>
+        <a href="#" class="hover:text-primary">Products</a>
+        <span class="text-2xl">›</span>
+        <a href="#" class="border-b text-primary border-primary pb-0.5"
+          >Laptops</a
+        >
       </nav>
       <section
         class="overview grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
@@ -199,7 +204,7 @@
       </section>
       <div
         id="sublinks"
-        class="z-10 sticky top-0 bg-white mt-10 flex gap-8 border-b border-gray-200"
+        class="z-10 sticky pt-2 top-0 bg-white mt-10 flex gap-8 border-b border-gray-200"
       >
         <a
           href="#details"
@@ -216,7 +221,7 @@
           Reviews
         </a>
       </div>
-      <section id="details" class="pt-6">
+      <section id="details" class="pt-6 scroll-mt-10">
         <h2 class="text-lg font-semibold">Product Details</h2>
         <p class="mt-3 max-w-3xl text-sm leading-relaxed text-gray-500">
           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit ut
@@ -250,7 +255,7 @@
           </div>
         </dl>
       </section>
-      <section id="similar" class="pt-8">
+      <section id="similar" class="pt-8 scroll-mt-10">
         <h2 class="text-lg font-semibold">Similar Products</h2>
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article
@@ -370,7 +375,10 @@
           </article>
         </div>
       </section>
-      <section id="reviews" class="grid grid-cols-1 gap-6 pt-9 md:grid-cols-12">
+      <section
+        id="reviews"
+        class="grid grid-cols-1 gap-6 pt-9 md:grid-cols-12 scroll-mt-10"
+      >
         <div class="md:col-span-3">
           <h2 class="text-lg font-semibold">Product Reviews</h2>
           <p class="mt-4 text-sm text-gray-600">
@@ -446,7 +454,7 @@
                 <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
               </div>
               <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs text-white"
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
                 >★ 5</span
               >
             </div>
@@ -466,7 +474,7 @@
                 <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
               </div>
               <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs text-white"
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
                 >★ 5</span
               >
             </div>
@@ -486,7 +494,7 @@
                 <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
               </div>
               <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs text-white"
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
                 >★ 4</span
               >
             </div>
