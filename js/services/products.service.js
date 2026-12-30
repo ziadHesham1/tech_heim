@@ -20,25 +20,35 @@ async function getProductById(id) {
 }
 
 function searchProducts(products, query) {
-  const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = query.trim().toLowerCase();
 
-  const result = products.filter((product) =>
-    product.title.toLowerCase().includes(normalizedQuery),
-  );
-  //   console.log({ result });
-  return result;
+    const result = products.filter(product =>
+        product.title.toLowerCase().includes(normalizedQuery)
+    );
+    console.log({result});
+    return result;
 }
+// multi select
+function filterByValues(products, property, values) {
+}
+// filter by toggle
+// filter by range
 
-function filterByValues(products, property, values) {}
-function sortProducts(products, sortBy) {}
+function sortProducts(products, sortBy) { }
+
+
+// const products = await getProducts()
+// await getProductById(1)
+//  searchProducts(products, 'iphone')
+//  filterProducts(products, 'iphone')
 
 const products = await getProducts();
 await getProductById(1);
 searchProducts(products, "iphone");
 // filterProducts(products, "iphone");
 
-filterByValues(products, "brand", ["Apple", "Samsung"]);
-filterByValues(products, "category", ["laptops"]);
+// filterByValues(products, "brand", ["Apple", "Samsung"]);
+// filterByValues(products, "category", ["laptops"]);
 
 export {
   getProducts,
