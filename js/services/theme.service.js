@@ -1,44 +1,21 @@
-// Switch between light and dark mode and save the user's preference
-(function () {
-    const root = document.documentElement;
-    const storageKey = "techHeimTheme";
+const root = document.documentElement;
+let theme = localStorage.getItem("techHeimTheme") || "light";
 
-    function applyTheme(theme) {
-        root.dataset.theme = theme;
+function applyTheme() {
+    root.dataset.theme = theme;
 
-        document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
-            button.textContent = theme === "dark"
-                ? "Light Mode"
-                : "Dark Mode";
-        });
-    }
-
-    let theme = "light";
-
-    try {
-        if (localStorage.getItem(storageKey) === "dark") {
-            theme = "dark";
-        }
-    } catch {
-        // Use light mode if storage is unavailable.
-    }
-
-    applyTheme(theme);
-
-    document.addEventListener("click", function (event) {
-        const button = event.target.closest("[data-theme-toggle]");
-
-        if (!button) {
-            return;
-        }
-
-        theme = root.dataset.theme === "dark" ? "light" : "dark";
-        applyTheme(theme);
-
-        try {
-            localStorage.setItem(storageKey, theme);
-        } catch {
-            // Theme still works for the current page.
-        }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+        button.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
     });
-})();
+}
+
+applyTheme();
+
+document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-theme-toggle]")) {
+        theme = theme === "dark" ? "light" : "dark";
+
+        applyTheme();
+        localStorage.setItem("techHeimTheme", theme);
+    }
+});

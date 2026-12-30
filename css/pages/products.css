@@ -1,0 +1,584 @@
+/* Layout */
+.wrapper {
+    width: min(90%, 1224px);
+    margin-inline: auto;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --primary: #78AEFF;
+    --secondary: #FF9C65;
+}
+
+/* Icons */
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Buttons */
+button,
+summary,
+#filters label,
+#filters input[type="checkbox"] {
+    cursor: pointer;
+}
+
+
+/* Categories */
+#categories {
+    gap: clamp(16px, 3vw, 46px);
+    margin-block: 24px;
+}
+
+#categories button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 0 6px 9px;
+    border-bottom: 2px solid transparent;
+    color: color-mix(in srgb, var(--text) 80%, transparent);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#categories button:hover {
+    color: var(--primary);
+}
+
+#categories svg {
+    width: 40px;
+    height: 40px;
+}
+
+#categories [aria-pressed="true"] {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Selected Filters */
+#chips:empty {
+    display: none;
+}
+
+#chips button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#chips button:hover {
+    border-color: var(--primary);
+}
+
+
+/* Filters Sidebar */
+#filters details {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+#filters label {
+    overflow-wrap: anywhere;
+}
+
+
+/* Filter headings */
+summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+details[open] summary {
+    margin-bottom: 16px;
+}
+
+details[open] summary::after {
+    transform: rotate(225deg);
+}
+
+/* Checkboxes */
+#filters input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+/* Stock toggle */
+#filters #stock {
+    appearance: none;
+    width: 52px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 20px;
+    background: var(--border);
+}
+
+#stock::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+}
+
+#filters #stock:checked {
+    background: var(--primary);
+}
+
+#stock:checked::before {
+    transform: translateX(26px);
+}
+
+
+/* Number Inputs */
+input[type="number"] {
+    appearance: textfield;
+    width: 38%;
+    min-width: 0;
+    padding: 7px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+
+/* Range Sliders */
+.slider {
+    position: relative;
+    height: 4px;
+    margin: 28px 6% 14px;
+    border-radius: 4px;
+
+    background: linear-gradient(
+        to right,
+        var(--border) var(--start),
+        var(--primary) var(--start) var(--end),
+        var(--border) var(--end)
+    );
+}
+
+.slider input {
+    position: absolute;
+    inset: 0;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    pointer-events: none;
+}
+
+
+/* Chrome, Edge and Safari */
+.slider input::-webkit-slider-thumb {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--primary);
+    pointer-events: auto;
+    cursor: grab;
+}
+
+
+/* Firefox */
+.slider input::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    pointer-events: auto;
+    cursor: grab;
+}
+
+
+/* Sort Dropdown */
+#catalog label:has(#sort) {
+    cursor: pointer;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#catalog label:has(#sort):hover {
+    border-color: #78AEFF;
+}
+
+#catalog label:has(#sort):focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(12, 104, 244, 0.12);
+}
+
+#sort {
+    padding-inline: 4px;
+    outline: none;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* Product Cards */
+#grid article {
+    min-width: 0;
+    padding: clamp(9px, 1.2vw, 16px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#grid article:hover {
+    border-color: #78AEFF;
+    box-shadow: 0 0 0 1px #78AEFF;
+}
+
+
+/* Product image */
+#grid article > div:first-of-type {
+    aspect-ratio: 1.7;
+}
+
+#grid .laptop-photo {
+    transform: scale(1.42);
+}
+
+
+/* Card separator */
+
+#grid article > div:nth-of-type(2) {
+    display: none;
+}
+
+
+/* Product title */
+
+#grid h3 {
+    margin: 8px 0;
+    font-size: clamp(12px, 1.25vw, 16px);
+    font-weight: 500;
+}
+
+
+/* Product information */
+
+#grid article > div:last-child {
+    margin-top: auto;
+}
+
+#grid article > div:last-child > div {
+    flex-wrap: wrap-reverse;
+    padding-right: 42px;
+    opacity: 1;
+}
+
+
+/* Product price */
+
+#grid [data-price] {
+    font-size: clamp(15px, 1.9vw, 23px);
+    font-weight: 750;
+}
+
+
+/* Product rating */
+
+#grid [data-rating] {
+    white-space: nowrap;
+}
+
+
+/* Discount badge */
+
+#grid [data-discount] {
+    top: 6px;
+    left: 5px;
+    border-radius: 4px;
+    background: #FFEDDC;
+    color: #BD4000;
+}
+
+
+/* Add to Cart */
+
+#grid [data-add-to-cart] {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 38px;
+    height: 36px;
+    margin: 0;
+    padding: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: #0C68F4;
+    color: white;
+    opacity: 1;
+    cursor: pointer;
+    transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+
+/* Button hover */
+
+#grid [data-add-to-cart]:enabled:hover {
+    background-color: #0052CC;
+    box-shadow: 0 4px 12px rgba(12, 104, 244, 0.3);
+}
+
+
+/* Cart icon */
+
+#grid [data-add-to-cart] svg {
+    transition: transform 0.25s;
+}
+
+#grid [data-add-to-cart]:enabled:hover svg {
+    transform: scale(1.12);
+}
+
+
+/* Cart Tooltip */
+
+/* Tooltip text */
+
+#grid [data-add-to-cart]::after {
+    content: "Add to cart";
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: 0;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background-color: #0D1522;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Tooltip arrow */
+#grid [data-add-to-cart]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% - 2px);
+    left: calc(50% - 6px);
+    border: 6px solid transparent;
+    border-top-color: #0D1522;
+}
+
+/* Tooltip animation */
+#grid [data-add-to-cart]::before,
+#grid [data-add-to-cart]::after {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(5px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+#grid [data-add-to-cart]:enabled:is(:hover, :focus-visible)::before,
+#grid [data-add-to-cart]:enabled:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.15s;
+}
+
+
+/* Pagination */
+#pages button {
+    width: 40px;
+    height: 40px;
+    border-bottom: 2px solid transparent;
+}
+
+#pages button:hover {
+    color: var(--primary);
+}
+
+#pages button[aria-current] {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1023px) {
+
+    .wrapper {
+        width: 94%;
+    }
+
+    #categories button {
+        font-size: 15px;
+    }
+
+    #filters label {
+        font-size: 14px;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .wrapper {
+        width: 92%;
+    }
+
+
+    /* Categories */
+    #categories {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        margin-inline: -2%;
+    }
+
+    #categories button {
+        gap: 8px;
+        padding-inline: 0;
+        font-size: clamp(10px, 2.65vw, 14px);
+    }
+
+    #categories svg {
+        width: 30px;
+        height: 30px;
+    }
+
+
+    /* Filters */
+    #filters {
+        width: 100%;
+        max-width: 420px;
+        margin: auto;
+    }
+
+
+    /* Product cards */
+    #grid article {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    #grid h3 {
+        display: -webkit-box;
+        min-height: 40px;
+        white-space: normal;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    #grid [data-discount] {
+        top: 6px;
+        padding: 2px 5px;
+        font-size: 11px;
+    }
+
+    #grid [data-price] {
+        font-size: clamp(12px, 3.5vw, 16px);
+    }
+
+}
+
+/* Product card layout */
+
+@media (min-width: 600px) {
+
+    #grid h3 {
+        display: block;
+        min-height: 0;
+        padding-right: 48px;
+        white-space: nowrap;
+    }
+
+    #grid article > div:last-child > div > span {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        right: 0;
+    }
+
+}
+
+/* Small mobile screens */
+
+@media (max-width: 599px) {
+
+    #categories {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    #grid article > div:last-child > div {
+        flex-direction: column-reverse;
+        align-items: start;
+        gap: 4px;
+        padding-right: 32px;
+    }
+
+    #grid [data-price] {
+        font-size: 14px;
+    }
+
+    #grid [data-add-to-cart] {
+        width: 30px;
+        height: 30px;
+        padding: 5px;
+    }
+
+}
+
+/* Extra small screens */
+
+@media (max-width: 359px) {
+
+    #categories button {
+        font-size: 9px;
+    }
+
+    #catalog label {
+        font-size: 13px;
+    }
+
+    #grid {
+        grid-template-columns: 1fr;
+    }
+
+    #pages button {
+        width: 34px;
+    }
+
+}
+
+
+
+

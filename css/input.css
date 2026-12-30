@@ -6,7 +6,7 @@
 @import "./global/variables.css";
 @import "./global/theme.css";
 @import "./global/global.css" layer(base);
-
+ 
 @theme inline {
     --color-primary: var(--primary);
     --color-secondary: var(--secondary);

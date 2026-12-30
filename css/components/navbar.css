@@ -1,0 +1,70 @@
+/* Layout */
+header .wrapper {
+    width: min(90%, 1224px);
+    margin-inline: auto;
+}
+
+/* Icons */
+header svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Navigation */
+header button {
+    cursor: pointer;
+}
+
+header nav [aria-current="page"] {
+    color: var(--primary);
+    border-bottom: 2px solid currentColor;
+}
+
+header button:hover,
+header a:hover {
+    color: var(--primary);
+}
+
+
+/* Theme button */
+header [data-theme-toggle] {
+    font-size: 0;
+}
+
+header [data-theme-toggle]::before {
+    content: "☼";
+    font-size: 28px;
+}
+
+[data-theme="dark"] header [data-theme-toggle]::before {
+    content: "☾";
+}
+
+
+/* Responsive */
+@media (min-width: 900px) {
+
+    header span.hidden {
+        display: inline;
+    }
+
+}
+
+@media (max-width: 1023px) {
+
+    header .wrapper {
+        width: 94%;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    header .wrapper {
+        width: 92%;
+    }
+
+}
