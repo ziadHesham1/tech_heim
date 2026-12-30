@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Products | Tech Heim</title>
+
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/components/navbar.css">
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/pages/products.css">
+
+    <script defer src="../js/services/theme.service.js"></script>
+
+    <script
+        type="module"
+        src="../js/components/layout.js"
+        data-page="js/pages/products.js">
+    </script>
+</head>
+
+<body id="top">
+
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+    <main class="wrapper pb-10">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="my-4 text-sm">
+
+            <a href="../index.html">Home</a>
+
+            &gt;
+
+            <span class="border-b text-primary">
+                Products
+            </span>
+
+        </nav>
+
+        <!-- Categories -->
+        <nav id="categories"
+            aria-label="Categories"
+            class="my-7 flex justify-center">
+
+            <button type="button" data-key="all">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10v11h18V10M2 10l2-7h16l2 7q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0M9 21v-5h6v5"/>
+                </svg>
+
+                All Products
+
+            </button>
+
+            <button type="button" data-key="smartphones">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 2h14v20H5zM10 5h4M11 19h2"/>
+                </svg>
+
+                Smartphones
+
+            </button>
+
+            <button type="button" data-key="laptops">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 4h20v13H2zM12 17v4M6 21h12M2 14h20"/>
+                </svg>
+
+                Laptops
+
+            </button>
+
+            <button type="button" data-key="tablets">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 4h20v16H2zM19 11v2"/>
+                </svg>
+
+                Tablets
+
+            </button>
+
+            <button type="button" data-key="mobile-accessories">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z"/>
+                </svg>
+
+                Mobile Accessories
+
+            </button>
+
+        </nav>
+
+        <!-- Selected filters -->
+        <div id="chips" class="mb-5 flex flex-wrap gap-2"></div>
+
+        <div class="grid items-start gap-5 md:grid-cols-[24%_1fr]">
+
+            <!-- Filters sidebar -->
+            <aside>
+
+                <!-- Mobile filters button -->
+                <button
+                    id="toggle"
+                    aria-controls="filters"
+                    aria-expanded="false"
+                    class="w-full rounded-base border border-border py-2 md:hidden">
+
+                    Filters
+
+                </button>
+
+                <form id="filters" class="hidden p-2 md:block">
+
+                    <div class="flex items-center justify-between font-medium">
+
+                        <h2 class="font-bold">Filters</h2>
+
+                        <button type="reset" class="text-primary">
+                            Clear all
+                        </button>
+
+                    </div>
+
+                    <!-- Category -->
+                    <details open>
+                        <summary>Category</summary>
+                        <div id="category"></div>
+                    </details>
+
+                    <!-- Brand -->
+                    <details open>
+                        <summary>Brand</summary>
+                        <div id="brand"></div>
+                    </details>
+
+                    <!-- Price, rating and discount -->
+                    <div id="ranges"></div>
+
+                    <!-- Reusable range template -->
+                    <template id="range-template">
+
+                        <details open>
+
+                            <summary></summary>
+
+                            <div class="flex justify-evenly">
+                                <input type="number" aria-label="Minimum">
+                                <input type="number" aria-label="Maximum">
+                            </div>
+
+                            <div class="slider">
+                                <input type="range" aria-label="Minimum">
+                                <input type="range" aria-label="Maximum">
+                            </div>
+
+                        </details>
+
+                    </template>
+
+                    <!-- Stock -->
+                    <label class="mt-5 flex items-center justify-between">
+
+                        In stock only
+
+                        <input type="checkbox" id="stock">
+
+                    </label>
+
+                </form>
+
+            </aside>
+
+            <!-- Products -->
+            <section id="catalog" class="min-w-0">
+
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+
+                    <h1 class="text-xl font-bold sm:text-3xl">
+                        Products
+                    </h1>
+
+                    <!-- Sorting -->
+                    <label class="rounded-base border border-border px-2 py-2 text-sm">
+
+                        Sort by
+
+                        <select id="sort" class="bg-background">
+
+                            <option value="">Featured</option>
+                            <option value="low">Price ↑</option>
+                            <option value="high">Price ↓</option>
+                            <option value="rating">Rating</option>
+                            <option value="discount">Discount</option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <!-- Loading and empty state -->
+                <p id="status" role="status">
+                    Loading products…
+                </p>
+
+                <button id="retry" class="text-primary" hidden>
+                    Try again
+                </button>
+
+                <!-- Products grid -->
+                <div
+                    id="grid"
+                    class="grid grid-cols-2 gap-3 min-[880px]:grid-cols-3 lg:gap-5">
+                </div>
+
+                <!-- Pagination -->
+                <nav
+                    id="pages"
+                    aria-label="Product pages"
+                    class="mt-7 flex flex-wrap justify-center">
+                </nav>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+</body>
+
+</html>
