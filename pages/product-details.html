@@ -5,21 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product Details</title>
     <link rel="stylesheet" href="../css/output.css" />
-    <!-- <link rel="stylesheet" href="../css/pages/product-details.css" /> -->
+    <link rel="stylesheet" href="../css/pages/product-details.css" />
+
+    <!-- Navbar CSS -->
+    <link rel="stylesheet" href="../css/components/navbar.css" />
     <script src="../js/services/theme.service.js" defer></script>
+        <!-- Shared Navbar -->
+    <script type="module" src="../js/components/layout.js"></script>
     <!-- <script src="https://cdn.tailwindcss.com"></script> -->
   </head>
-  <body class="bg-background text-ink">
+  <body id="top" class="bg-background text-foreground">
+
+    <!-- Shared Navbar -->
+    <div id="navbar"></div>
     <main class="relative mx-auto max-w-295 px-5 py-7 sm:px-8 lg:px-10">
       <nav
         aria-label="Breadcrumb"
         class="flex items-center gap-1 mb-7 text-sm text-gray-400"
       >
-        <a href="#" class="hover:text-primary">Home</a>
+        <a href="../index.html" class="hover:text-primary">Home</a>
         <span class="text-2xl">›</span>
-        <a href="#" class="hover:text-primary">Products</a>
+        <a href="../pages/products.html" class="hover:text-primary">Products</a>
         <span class="text-2xl">›</span>
-        <a href="#" class="border-b text-primary border-primary pb-0.5"
+        <a href="./products.html?category=laptops" class="border-b text-primary border-primary pb-0.5"
           >Laptops</a
         >
       </nav>
@@ -27,7 +35,7 @@
         class="overview grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
       >
         <!-- Product Images -->
-        <figure class="product-images">
+        <figure class="product-images md:pr-6">
           <img src="" alt="" class="big-img w-full h-64 object-contain" />
 
           <figcaption class="flex gap-4 mt-6 small-img-container">
@@ -204,7 +212,7 @@
       </section>
       <div
         id="sublinks"
-        class="z-10 sticky pt-2 top-0 bg-white mt-10 flex gap-8 border-b border-gray-200"
+        class="z-10 sticky pt-2 top-0 bg-background mt-10 flex gap-8 border-b border-border"
       >
         <a
           href="#details"
@@ -228,8 +236,8 @@
           eaque, saepe cum tenetur ipsam, error natus eligendi architecto
           quibusdam pariatur
         </p>
-        <dl class="mt-4 max-w-2xl divide-y divide-white text-sm">
-          <div class="grid grid-cols-2 rounded-md bg-gray-100 px-3 py-3">
+        <dl class="mt-4 max-w-2xl divide-y divide-border text-sm">
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">Brand</dt>
             <dd class="text-gray-600">Apple</dd>
           </div>
@@ -237,7 +245,7 @@
             <dt class="text-gray-500">Category</dt>
             <dd class="text-gray-600">Laptops</dd>
           </div>
-          <div class="grid grid-cols-2 rounded-md bg-gray-100 px-3 py-3">
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">SKU</dt>
             <dd class="text-gray-600">LAP-APP-APP-078</dd>
           </div>
@@ -245,7 +253,7 @@
             <dt class="text-gray-500">Weight</dt>
             <dd class="text-gray-600">9</dd>
           </div>
-          <div class="grid grid-cols-2 rounded-md bg-gray-100 px-3 py-3">
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">Dimensions (W × H × D)</dt>
             <dd class="text-gray-600">20.03 × 9.54 × 14.82</dd>
           </div>

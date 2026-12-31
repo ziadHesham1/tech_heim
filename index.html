@@ -6,31 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tech Heim</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ 
   <link rel="stylesheet" href="./css/output.css">
-  <script src="./js/services/theme.service.js" defer></script>
+  
+  <link rel="stylesheet" href="./css/components/navbar.css">
+ 
+  <script src="./js/services/theme.service.js"></script>
+  <script type="module">
+        import "./js/components/layout.js";
+
+        const contact = document.querySelector('#navbar a[href="#footer"]');
+
+        if (contact) contact.href = "#contact";
+  </script>
 </head>
 
-<body class="text-gray-800">
-
-  <header class="border-b border-blue-200">
-    <nav class="mx-auto w-full max-w-7xl px-4 flex flex-wrap items-center justify-between py-3">
-      <a href="index.html"><img src="assets/images/icon/logo.svg" alt="Tech Heim" class="h-12"></a>
-      <button id="menu-btn" class="order-3 text-3xl md:hidden" aria-label="Menu" aria-expanded="false">☰</button>
-      <ul id="menu"
-        class="order-4 hidden w-full flex-col items-center gap-4 py-4 md:order-2 md:flex md:w-auto md:flex-row md:gap-6 md:py-0 lg:gap-12">
-        <li><a href="index.html" class="text-blue-600">Home</a></li>
-        <li><a href="#new">Products</a></li>
-        <li><a href="#blog">Blog</a></li>
-        <li><a href="#">FAQ</a></li>
-        <li><a href="#contact">Contact Us</a></li>
-      </ul>
-      <div class="order-2 ml-auto mr-4 flex gap-4 md:order-3 md:m-0">
-        <a href="#"><img src="assets/images/icon/search-normal.svg" alt="Search" class="size-5"></a>
-        <a href="#"><img src="assets/images/icon/bag.svg" alt="Cart" class="size-5"></a>
-        <a href="#"><img src="assets/images/icon/user.svg" alt="Account" class="size-5"></a>
-      </div>
-    </nav>
-  </header>
+<body id="top">
+    <!-- Shared Navbar -->
+    <div id="navbar"></div>
 
   <main class="space-y-10 pb-10">
     <section class="mx-auto w-full max-w-7xl px-4 flex flex-col items-center justify-between gap-8 pt-6 md:flex-row">
@@ -201,11 +194,6 @@
     fill('posts', [['headphones.png', '8 Things You Probably Didn’t Know About Headphones', 'Owning a headphone could mean a different thing for different people.', 'March 28, 2023'], ['bitcoin.jpg', 'Analyzing the August 17th Bitcoin Price Drop', 'Bitcoin’s price dropped more than 8% in a 10-minute window.', 'August 17, 2023']],
       ([img, title, text, date]) => `<article class="flex flex-1 flex-col overflow-hidden rounded-lg shadow-md sm:flex-row"><img src="assets/images/${img}" alt="" class="h-40 w-full object-cover sm:w-56"><div class="flex min-w-0 flex-col justify-center gap-2 p-3"><h3 class="font-medium">${title}</h3><p class="line-clamp-2 text-sm text-gray-500">${text}</p><p class="text-xs text-gray-400">${date}</p></div></article>`);
 
-    $('menu-btn').onclick = e => {
-      const hidden = $('menu').classList.toggle('hidden');
-      $('menu').classList.toggle('flex', !hidden);
-      e.currentTarget.setAttribute('aria-expanded', !hidden);
-    };
     const slide = d => $('sale').scrollBy({ left: d * 196, behavior: 'smooth' });
     $('next').onclick = () => slide(1);
     $('prev').onclick = () => slide(-1);

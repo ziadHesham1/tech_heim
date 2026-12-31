@@ -1,7 +1,100 @@
-/* Override default colors for dark mode */
+/* Dark Mode Variables */
 [data-theme="dark"] {
+    --primary: #78AEFF;
+    --secondary: #FF9C65;
+
     --background: #0D1522;
-    --text: #F9F9F9;
-    --border: #77869C;
+    --surface: #152033;
+    --surface-hover: #1C2B42;
+
+    --text: #F1F5F9;
+    --text-muted: #A8B6CC;
+    --text-secondary: #CBD5E1;
+
+    --border: #2B3B52;
+
+    --success: #34D399;
+    --error: #F87171;
+
     color-scheme: dark;
+}
+
+
+/* Shared Text */
+[data-theme="dark"] main :is(.text-gray-400, .text-gray-500) {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] main .text-gray-600 {
+    color: var(--text-secondary);
+}
+
+
+/* Shared Borders */
+[data-theme="dark"] main :is(.border-gray-100, .border-gray-200, .border-gray-300) {
+    border-color: var(--border);
+}
+
+
+/* Home Page Cards */
+[data-theme="dark"] :is(#cats a, #sale a, #new .grid a, #best .grid a, #blog article) {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: 0.2s;
+}
+
+[data-theme="dark"] :is(#cats a, #sale a, #new .grid a, #best .grid a, #blog article):hover {
+    background-color: var(--surface-hover);
+    border-color: var(--primary);
+}
+
+
+/* Home Page Titles and Ratings */
+[data-theme="dark"] main :is(h1, .text-blue-900, [class~="text-[#0B4596]"]) {
+    color: var(--primary);
+}
+
+
+/* Discount Badges */
+[data-theme="dark"] main .bg-orange-100 {
+    background-color: #FF9C651A;
+    color: var(--secondary);
+}
+
+
+/* Brands and Features */
+[data-theme="dark"] :is(#brands, #features) img {
+    filter: brightness(0) invert(1);
+}
+
+
+/* Product Details */
+[data-theme="dark"] :is(.big-img, .small-img, .product-card, #reviewList article) {
+    background-color: var(--surface);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] #details dl > div:nth-child(odd) {
+    background-color: var(--surface);
+}
+
+[data-theme="dark"] #details dd {
+    color: var(--text);
+}
+
+
+/* Review Input */
+[data-theme="dark"] #reviewInput {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+
+/* Footer */
+[data-theme="dark"] #contact {
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
 }
