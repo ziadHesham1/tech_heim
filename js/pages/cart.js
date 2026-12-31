@@ -40,7 +40,7 @@ function createCartItem(item) {
             <p class="m-1">${item.warrantyInformation}</p>
           </div>
         </div>
-        <div class="flex flex-col md:flex-row justify-between  ">
+        <div class="flex flex-col sm:flex-row justify-between  ">
           <p>
             <span class="p-2 line-through text-[#717171] text-xs">
               $ ${item.price} </span

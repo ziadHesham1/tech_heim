@@ -5,6 +5,7 @@
 @import "./global/variables.css";
 @import "./global/theme.css";
 @import "./global/global.css" layer(base);
+@import "./components/stepper.css";
 
 @theme inline {
     --color-primary: var(--primary);
