@@ -1,141 +1,269 @@
-<footer class="pt-9 text-white">
+<footer class="tech-footer text-sm font-light text-[#c7d3e3] lg:text-base">
 
-    <div class="wrapper grid grid-cols-2 gap-5
-        md:grid-cols-[1fr_1fr_2fr_2fr_auto]">
+    <div class="footer-glow">
 
-        <!-- Company -->
-        <section>
+        <div class="mx-auto w-[90%] max-w-[1224px] pt-8 lg:pt-12">
 
-            <h2>Company</h2>
+            <div class="grid grid-cols-2 gap-y-7
+                lg:min-h-50 lg:grid-cols-[17%_17%_34%_27%_5%]">
 
-            <p>About us</p>
-            <p>Blog</p>
-            <p>Returns</p>
-            <p>Order status</p>
 
-        </section>
+                <!-- Company -->
+                <section class="space-y-2">
 
-        <!-- Information -->
-        <section>
+                    <h2 class="font-medium text-white">
+                        Company
+                    </h2>
 
-            <h2>Info</h2>
+                    <p>about us</p>
 
-            <p>How it works?</p>
-            <p>Our promises</p>
-            <p>FAQ</p>
+                    <a href="index.html#blog"
+                        class="block w-fit hover:text-white hover:underline">
+                        blog
+                    </a>
 
-        </section>
+                    <p>returns</p>
 
-        <!-- Contact -->
-        <section class="col-span-2 md:col-auto">
+                    <p>order status</p>
 
-            <h2>Contact us</h2>
+                </section>
 
-            <p>⌖ 123 Main Street, Anytown, USA</p>
 
-            <a href="tel:+15551234567">
-                ☏ +1 (555) 123-4567
-            </a>
+                <!-- Information -->
+                <section class="space-y-2">
 
-            <a href="mailto:TechHeimSupport@gmail.com"
-                class="wrap-anywhere">
-                ✉ TechHeimSupport@gmail.com
-            </a>
+                    <h2 class="font-medium text-white">
+                        Info
+                    </h2>
 
-        </section>
+                    <p>How it works?</p>
 
-        <!-- Newsletter -->
-        <section class="col-span-2 md:col-auto">
+                    <p>our promises</p>
 
-            <h2>Sign up for News and updates</h2>
+                    <a href="index.html#faq"
+                        class="block w-fit hover:text-white hover:underline">
+                        FAQ
+                    </a>
 
-            <div class="flex justify-between rounded-base border p-3 text-sm">
+                </section>
 
-                E-mail Address
 
-                <span>❯</span>
+                <!-- Contact Us -->
+                <section class="col-span-2 space-y-2.5 sm:col-span-1">
+
+                    <h2 class="font-medium text-white">
+                        Contact us
+                    </h2>
+
+                    <!-- Location -->
+                    <p class="flex items-center gap-1.5">
+
+                        <span class="icon-location size-5 shrink-0"
+                            aria-hidden="true">
+                        </span>
+
+                        123 Main Street, Anytown, USA
+
+                    </p>
+
+                    <!-- Phone -->
+                    <a href="tel:+15551234567"
+                        class="flex w-fit items-center gap-1.5
+                        hover:text-white">
+
+                        <span class="icon-phone size-5 shrink-0"
+                            aria-hidden="true">
+                        </span>
+
+                        +1 (555) 123-4567
+
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:TechHeimSupport@gmail.com"
+                        class="flex w-fit items-center gap-1.5
+                        wrap-anywhere hover:text-white">
+
+                        <span class="icon-email size-5 shrink-0"
+                            aria-hidden="true">
+                        </span>
+
+                        TechHeimSupport@gmail.com
+
+                    </a>
+
+                </section>
+
+
+                <!-- Newsletter -->
+                <section class="col-span-2 sm:col-span-1 lg:pr-5 xl:pr-0">
+
+                    <h2 class="font-medium text-white">
+                        Sign up for News and updates
+                    </h2>
+
+                    <form action="mailto:TechHeimSupport@gmail.com"
+                        method="get"
+                        class="mt-3 flex h-12 max-w-72 items-center
+                        rounded-base border border-[#c7d3e3] pl-3
+                        focus-within:ring-2 focus-within:ring-[#aecdfb]">
+
+                        <input type="hidden"
+                            name="subject"
+                            value="Newsletter signup request">
+
+
+                        <!-- User Icon -->
+                        <svg class="size-6 shrink-0 fill-none stroke-current"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.5"
+                            aria-hidden="true">
+
+                            <circle cx="12" cy="7" r="4.5" />
+
+                            <path d="M3.5 21a8.5 7 0 0 1 17 0" />
+
+                        </svg>
+
+
+                        <!-- Email Input -->
+                        <input type="email"
+                            name="body"
+                            required
+                            autocomplete="email"
+                            placeholder="E-mail Address"
+                            aria-label="Email address for updates"
+                            class="min-w-0 flex-1 bg-transparent
+                            px-2 text-sm text-white outline-none
+                            placeholder:text-[#c7d3e3]">
+
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            aria-label="Request updates by email"
+                            title="Open email app"
+                            class="grid size-11 cursor-pointer
+                            place-items-center hover:text-white">
+
+                            <svg class="size-5 fill-none stroke-current"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.5"
+                                aria-hidden="true">
+
+                                <path d="m8 3 9 9-9 9" />
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Social Media -->
+                    <div class="mt-4 flex gap-4"
+                        role="group"
+                        aria-label="Social media">
+
+                        <span role="img"
+                            aria-label="Facebook"
+                            class="icon-facebook size-8">
+                        </span>
+
+                        <span role="img"
+                            aria-label="Twitter"
+                            class="icon-twitter size-8">
+                        </span>
+
+                        <span role="img"
+                            aria-label="Instagram"
+                            class="icon-instagram size-8">
+                        </span>
+
+                        <span role="img"
+                            aria-label="YouTube"
+                            class="icon-youtube size-8">
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Footer Actions -->
+                <div class="col-span-2 flex gap-4
+                    lg:col-span-1 lg:flex-col
+                    lg:items-end lg:justify-between lg:pr-2">
+
+                    <!-- Support -->
+                    <a href="mailto:TechHeimSupport@gmail.com"
+                        aria-label="Email support"
+                        title="Email support"
+                        class="icon-support size-10 rounded-full
+                        hover:brightness-110">
+                    </a>
+
+
+                    <!-- Back To Top -->
+                    <a href="#top"
+                        aria-label="Back to top"
+                        title="Back to top"
+                        class="icon-top size-10 rounded-full
+                        hover:brightness-110">
+                    </a>
+
+                </div>
 
             </div>
 
-            <!-- Social media -->
-            <div class="mt-3 flex gap-4" aria-label="Social media">
 
-                <svg viewBox="0 0 24 24">
+            <!-- Payment Methods -->
+            <!-- Payment Methods -->
+<div class="footer-payments mt-5 flex gap-1"
+    role="group"
+    aria-label="Payment methods">
 
-                    <rect x="2" y="2" width="20" height="20" rx="4"/>
+    <span class="icon-paypal" role="img" aria-label="PayPal"></span>
 
-                    <path d="M14 22V9q0-3 4-3M10 12h8"/>
+    <span class="icon-amex" role="img" aria-label="American Express"></span>
 
-                </svg>
+    <span class="icon-visa" role="img" aria-label="Visa"></span>
 
-                <svg viewBox="0 0 24 24">
+    <span class="icon-mastercard" role="img" aria-label="Mastercard"></span>
 
-                    <path d="M22 4l-3 1a5 5 0 0 0-8 5Q5 9 2 5q-1 6 3 8l-2-1q1 4 5 5l-6 2q18 5 18-12z"/>
-
-                </svg>
-
-                <svg viewBox="0 0 24 24">
-
-                    <rect x="2" y="2" width="20" height="20" rx="6"/>
-
-                    <circle cx="12" cy="12" r="5"/>
-
-                    <circle cx="18" cy="6" r=".6"/>
-
-                </svg>
-
-                <svg viewBox="0 0 24 24">
-
-                    <rect x="1" y="4" width="22" height="16" rx="5"/>
-
-                    <path d="M10 8v8l6-4z"/>
-
-                </svg>
-
-            </div>
-
-        </section>
-
-        <!-- Footer actions -->
-        <div class="flex gap-4 md:flex-col md:justify-between">
-
-            <a class="circle"
-                href="mailto:TechHeimSupport@gmail.com"
-                aria-label="Contact support">
-                ✉
-            </a>
-
-            <a class="circle"
-                href="#top"
-                aria-label="Back to top">
-                ↑
-            </a>
+</div>
 
         </div>
 
     </div>
 
-    <!-- Payment methods -->
-    <div class="wrapper py-5">
-
-        <span class="rounded bg-white p-1 text-xs font-bold text-blue-950">
-            PayPal　 VISA　 ◉◉　 AMEX
-        </span>
-
-    </div>
 
     <!-- Copyright -->
-    <div class="bg-black/20 py-5 text-xs">
+    <div class="mx-auto flex w-[90%] max-w-[1224px]
+        flex-col gap-4 py-5 text-xs
+        md:flex-row md:items-center md:justify-between">
 
-        <div class="wrapper flex flex-wrap gap-4">
+        <p class="flex items-center gap-2">
 
-            <span class="mr-auto">
-                © 2023 Tech Heim.
+            <span class="icon-copyright size-6"
+                role="img"
+                aria-label="Copyright">
             </span>
 
-            <span>Cookie settings</span>
+            2023 Tech Heim.
+
+        </p>
+
+
+        <!-- Footer Policies -->
+        <div class="grid grid-cols-2 gap-x-6 gap-y-3
+            sm:flex sm:flex-wrap lg:gap-x-12">
+
+            <span>cookie settings</span>
+
             <span>Privacy Policy</span>
+
             <span>Terms and Conditions</span>
+
             <span>Imprint</span>
 
         </div>

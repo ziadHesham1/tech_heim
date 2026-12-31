@@ -1,79 +1,138 @@
-/* Layout */
-footer .wrapper {
-    width: min(90%, 1224px);
-    margin-inline: auto;
+/* Footer Background */
+.tech-footer {
+    background-color: var(--footer-bg, #021735);
 }
 
-/* Footer */
-footer {
+
+/* Background Glow */
+.tech-footer .footer-glow {
     background: radial-gradient(
-        ellipse at 50% 100%,
-        #073771,
-        transparent 58%
-    ), #021735;
+        ellipse 42% 65% at 50% 110%,
+        var(--footer-glow, #073771),
+        transparent 100%
+    );
 }
 
-footer h2 {
-    margin-bottom: 12px;
-    font-weight: 500;
-}
 
-footer p,
-footer a,
-footer [data-theme-toggle] {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    font-size: 14px;
-    margin-bottom: 10px;
-    color: #c7d3e3;
-}
-
-footer button {
-    cursor: pointer;
-}
-
-/* Icons */
-footer svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.65;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    width: 22px;
-    height: 22px;
+/* Shared Icons */
+.tech-footer [class*="icon-"] {
+    display: inline-block;
     flex-shrink: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
-footer p svg,
-footer a svg {
-    width: 18px;
-    height: 18px;
+/* Contact Icons */
+.tech-footer .icon-location,
+.tech-footer .icon-phone,
+.tech-footer .icon-email {
+    width: 20px;
+    height: 20px;
 }
 
-/* Footer actions */
-footer .circle {
+/* Social Media Icons */
+.tech-footer .icon-facebook,
+.tech-footer .icon-twitter,
+.tech-footer .icon-instagram,
+.tech-footer .icon-youtube {
+    width: 32px;
+    height: 32px;
+}
+
+/* Payment Icons */
+.tech-footer .footer-payments span {
+    width: 32px;
+    height: 24px;
+}
+
+/* Footer Actions */
+.tech-footer .icon-support,
+.tech-footer .icon-top {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    background: #accdfb;
-    color: #021735;
-    justify-content: center;
 }
 
-/* Responsive */
-@media (max-width: 1023px) {
-
-    footer .wrapper {
-        width: 94%;
-    }
-
+/* Copyright Icon */
+.tech-footer .icon-copyright {
+    width: 24px;
+    height: 24px;
 }
 
-@media (max-width: 767px) {
+/* Contact Icons */
+.tech-footer .icon-location {
+    background-image: url("../../assets/images/icon/location.svg");
+}
 
-    footer .wrapper {
-        width: 92%;
-    }
+.tech-footer .icon-phone {
+    background-image: url("../../assets/images/icon/call-calling.svg");
+}
 
+.tech-footer .icon-email {
+    background-image: url("../../assets/images/icon/sms-edit.svg");
+}
+
+
+/* Social Media Icons */
+.tech-footer .icon-facebook {
+    background-image: url("../../assets/images/icon/Facebook.svg");
+}
+
+.tech-footer .icon-twitter {
+    background-image: url("../../assets/images/icon/twitter.svg");
+}
+
+.tech-footer .icon-instagram {
+    background-image: url("../../assets/images/icon/_Instagram.svg");
+}
+
+.tech-footer .icon-youtube {
+    background-image: url("../../assets/images/icon/Youtube.svg");
+}
+
+
+/* Payment Methods */
+.tech-footer .footer-payments span {
+    display: inline-block;
+    width: 32px;
+    height: 24px;
+    background-color: white;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 4px;
+}
+
+.tech-footer .icon-paypal {
+    background-image: url("../../assets/images/icon/paypal.svg");
+}
+
+.tech-footer .icon-amex {
+    background-image: url("../../assets/images/icon/american%20express.svg");
+}
+
+.tech-footer .icon-visa {
+    background-image: url("../../assets/images/icon/visa.svg");
+}
+
+.tech-footer .icon-mastercard {
+    background-image: url("../../assets/images/icon/master%20card.svg");
+}
+
+
+/* Support Icon */
+.tech-footer .icon-support {
+    background-image: url("../../assets/images/icon/online chat.svg");
+}
+
+
+/* Back To Top Icon */
+.tech-footer .icon-top {
+    background-image: url("../../assets/images/icon/back to up bottun.svg");
+}
+
+
+/* Copyright Icon */
+.tech-footer .icon-copyright {
+    background-image: url("../../assets/images/icon/copyright.svg");
 }
