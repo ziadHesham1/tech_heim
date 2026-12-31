@@ -7,6 +7,7 @@
             <div class="grid grid-cols-2 gap-y-7
                 lg:min-h-50 lg:grid-cols-[17%_17%_34%_27%_5%]">
 
+
                 <!-- Company -->
                 <section class="space-y-2">
 
@@ -22,6 +23,7 @@
                     </a>
 
                     <p>returns</p>
+
                     <p>order status</p>
 
                 </section>
@@ -110,6 +112,7 @@
                             name="subject"
                             value="Newsletter signup request">
 
+
                         <!-- User Icon -->
                         <svg class="size-6 shrink-0 fill-none stroke-current"
                             viewBox="0 0 24 24"
@@ -122,6 +125,7 @@
 
                         </svg>
 
+
                         <!-- Email Input -->
                         <input type="email"
                             name="body"
@@ -132,6 +136,7 @@
                             class="min-w-0 flex-1 bg-transparent
                             px-2 text-sm text-white outline-none
                             placeholder:text-[#c7d3e3]">
+
 
                         <!-- Submit Button -->
                         <button type="submit"
@@ -193,41 +198,17 @@
                     <a href="mailto:TechHeimSupport@gmail.com"
                         aria-label="Email support"
                         title="Email support"
-                        class="grid size-10 place-items-center
-                        rounded-full bg-[var(--footer-circle,#aecdfb)]
-                        text-[#021735] hover:brightness-110">
-
-                        <svg class="size-6 fill-none stroke-current"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.5"
-                            stroke-linejoin="round"
-                            aria-hidden="true">
-
-                            <path d="M8 19H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-4l-6 4z" />
-
-                            <path d="m10 7 5 3.5-5 3.5z" />
-
-                        </svg>
-
+                        class="icon-support size-10 rounded-full
+                        hover:brightness-110">
                     </a>
 
 
                     <!-- Back To Top -->
                     <a href="#top"
                         aria-label="Back to top"
-                        class="grid size-10 place-items-center
-                        rounded-full bg-[var(--footer-circle,#aecdfb)]
-                        text-[#021735] hover:brightness-110">
-
-                        <svg class="size-5 fill-none stroke-current"
-                            viewBox="0 0 24 24"
-                            stroke-width="1.8"
-                            aria-hidden="true">
-
-                            <path d="m6 15 6-6 6 6" />
-
-                        </svg>
-
+                        title="Back to top"
+                        class="icon-top size-10 rounded-full
+                        hover:brightness-110">
                     </a>
 
                 </div>
@@ -236,31 +217,20 @@
 
 
             <!-- Payment Methods -->
-            <div class="mt-5 flex gap-1 grayscale"
-                role="group"
-                aria-label="Payment methods">
+            <!-- Payment Methods -->
+<div class="footer-payments mt-5 flex gap-1"
+    role="group"
+    aria-label="Payment methods">
 
-                <span role="img"
-                    aria-label="PayPal"
-                    class="icon-paypal h-6 w-8">
-                </span>
+    <span class="icon-paypal" role="img" aria-label="PayPal"></span>
 
-                <span role="img"
-                    aria-label="American Express"
-                    class="icon-amex h-6 w-8">
-                </span>
+    <span class="icon-amex" role="img" aria-label="American Express"></span>
 
-                <span role="img"
-                    aria-label="Visa"
-                    class="icon-visa h-6 w-8">
-                </span>
+    <span class="icon-visa" role="img" aria-label="Visa"></span>
 
-                <span role="img"
-                    aria-label="Mastercard"
-                    class="icon-mastercard h-6 w-8">
-                </span>
+    <span class="icon-mastercard" role="img" aria-label="Mastercard"></span>
 
-            </div>
+</div>
 
         </div>
 
@@ -274,11 +244,15 @@
 
         <p class="flex items-center gap-2">
 
-            <span class="text-xl leading-none">©</span>
+            <span class="icon-copyright size-6"
+                role="img"
+                aria-label="Copyright">
+            </span>
 
             2023 Tech Heim.
 
         </p>
+
 
         <!-- Footer Policies -->
         <div class="grid grid-cols-2 gap-x-6 gap-y-3

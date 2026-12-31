@@ -251,12 +251,10 @@
     color: var(--error);
 }
 
-
 /* Footer */
 [data-theme="dark"] .tech-footer {
     --footer-bg: #080F1C;
     --footer-glow: #112C51;
-    --footer-circle: var(--primary);
 
     border-top: 1px solid var(--border);
 }

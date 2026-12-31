@@ -15,12 +15,49 @@
 
 
 /* Shared Icons */
-.tech-footer [class^="icon-"] {
+.tech-footer [class*="icon-"] {
+    display: inline-block;
+    flex-shrink: 0;
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
 }
 
+/* Contact Icons */
+.tech-footer .icon-location,
+.tech-footer .icon-phone,
+.tech-footer .icon-email {
+    width: 20px;
+    height: 20px;
+}
+
+/* Social Media Icons */
+.tech-footer .icon-facebook,
+.tech-footer .icon-twitter,
+.tech-footer .icon-instagram,
+.tech-footer .icon-youtube {
+    width: 32px;
+    height: 32px;
+}
+
+/* Payment Icons */
+.tech-footer .footer-payments span {
+    width: 32px;
+    height: 24px;
+}
+
+/* Footer Actions */
+.tech-footer .icon-support,
+.tech-footer .icon-top {
+    width: 40px;
+    height: 40px;
+}
+
+/* Copyright Icon */
+.tech-footer .icon-copyright {
+    width: 24px;
+    height: 24px;
+}
 
 /* Contact Icons */
 .tech-footer .icon-location {
@@ -54,13 +91,24 @@
 }
 
 
-/* Payment Icons */
+/* Payment Methods */
+.tech-footer .footer-payments span {
+    display: inline-block;
+    width: 32px;
+    height: 24px;
+    background-color: white;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 4px;
+}
+
 .tech-footer .icon-paypal {
     background-image: url("../../assets/images/icon/paypal.svg");
 }
 
 .tech-footer .icon-amex {
-    background-image: url("../../assets/images/icon/american express.svg");
+    background-image: url("../../assets/images/icon/american%20express.svg");
 }
 
 .tech-footer .icon-visa {
@@ -68,5 +116,23 @@
 }
 
 .tech-footer .icon-mastercard {
-    background-image: url("../../assets/images/icon/master card.svg");
+    background-image: url("../../assets/images/icon/master%20card.svg");
+}
+
+
+/* Support Icon */
+.tech-footer .icon-support {
+    background-image: url("../../assets/images/icon/online chat.svg");
+}
+
+
+/* Back To Top Icon */
+.tech-footer .icon-top {
+    background-image: url("../../assets/images/icon/back to up bottun.svg");
+}
+
+
+/* Copyright Icon */
+.tech-footer .icon-copyright {
+    background-image: url("../../assets/images/icon/copyright.svg");
 }
