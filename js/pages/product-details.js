@@ -5,7 +5,10 @@ import {
 } from "../services/products.service.js";
 import { formatPrice, getFinalPrice } from "../utils/format.js";
 import { createProductCard } from "../components/product-card.js";
-
+import { getCartCount, addToCart } from "../services/cart.service.js";
+import { showToast } from "../components/toast.js";
+import { updateCartCount } from "./products.js";
+updateCartCount();
 const CapitalizeString = (str) => str.charAt(0).toUpperCase() + str.slice(1);
 const DateFormatter = (date) =>
   new Date(date).toLocaleDateString("en-US", {
@@ -114,7 +117,24 @@ if (product.discountPercentage > 0) {
 } else {
   currentPrice.innerText = `${formatPrice(product.price)}`;
 }
+const buyNowButton = purchaseCard.getElementsByClassName("checkout")[0];
+const addToCartButton = purchaseCard.getElementsByClassName("add-to-cart")[0];
 
+buyNowButton.addEventListener("click", () => {
+  if (product.stock > 0) {
+    window.location.href = `/pages/checkout.html?id=${product.id}`;
+  } else {
+    showToast("Product is out of stock!", "error");
+  }
+});
+addToCartButton.addEventListener("click", () => {
+  if (addToCart(product)) {
+    showToast("Product added to cart successfully!", "success");
+    updateCartCount();
+  } else {
+    showToast("Product is out of stock!", "error");
+  }
+});
 // navigating the product details page
 const linksContainer = document.getElementById("sublinks");
 const links = linksContainer.getElementsByTagName("a");
