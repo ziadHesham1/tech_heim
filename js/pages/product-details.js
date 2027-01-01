@@ -17,7 +17,11 @@ const allProducts = await getProducts();
 
 //getting product id from url and fetching product details
 const productId = new URLSearchParams(window.location.search).get("id");
-const product = await getProductById(productId);
+const product = allProducts.find((product) => product.id === Number(productId));
+if (!product) {
+  window.location.href = "/pages/404.html";
+}
+
 const productBrand = CapitalizeString(product.brand);
 const productCategory = CapitalizeString(product.category);
 
@@ -115,15 +119,34 @@ if (product.discountPercentage > 0) {
 const linksContainer = document.getElementById("sublinks");
 const links = linksContainer.getElementsByTagName("a");
 
+const setActiveLink = (index) => {
+  links[(index + 1) % links.length].className =
+    "text-gray-600 pb-3 hover:text-blue-500";
+  links[(index + 2) % links.length].className =
+    "text-gray-600 pb-3 hover:text-blue-500";
+  links[index].className = "text-blue-500 border-b-2 border-blue-500 pb-3";
+};
+
 for (let i = 0; i < links.length; i++) {
   links[i].addEventListener("click", () => {
-    links[(i + 1) % links.length].className =
-      "text-gray-600 pb-3 hover:text-blue-500";
-    links[(i + 2) % links.length].className =
-      "text-gray-600 pb-3 hover:text-blue-500";
-    links[i].className = "text-blue-500 border-b-2 border-blue-500 pb-3";
+    setActiveLink(i);
   });
 }
+const sections = [...links].map((link) =>
+  document.querySelector(link.getAttribute("href")),
+);
+
+window.addEventListener("scroll", () => {
+  let currentIndex = 0;
+
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= 150) {
+      currentIndex = index;
+    }
+  });
+
+  setActiveLink(currentIndex);
+});
 
 // product details section
 const productDetails = document.getElementById("details");
