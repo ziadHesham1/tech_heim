@@ -9,16 +9,14 @@
 
     <!-- Navbar and Footer CSS -->
     <link rel="stylesheet" href="../css/components/navbar.css" />
-    <link rel="stylesheet" href="../css/components/footer.css">
+    <link rel="stylesheet" href="../css/components/footer.css" />
     <script src="../js/services/theme.service.js" defer></script>
-        <!-- Shared Navbar -->
+    <!-- Shared Navbar -->
     <script type="module" src="../js/components/layout.js"></script>
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
   </head>
   <body id="top" class="bg-background text-foreground">
-
     <!-- Shared Navbar -->
-    <div id="navbar"></div>
+    <header id="navbar"></header>
     <main class="relative mx-auto max-w-295 px-5 py-7 sm:px-8 lg:px-10">
       <nav
         aria-label="Breadcrumb"
@@ -28,7 +26,9 @@
         <span class="text-2xl">›</span>
         <a href="../pages/products.html" class="hover:text-primary">Products</a>
         <span class="text-2xl">›</span>
-        <a href="./products.html?category=laptops" class="border-b text-primary border-primary pb-0.5"
+        <a
+          href="./products.html?category=laptops"
+          class="border-b text-primary border-primary pb-0.5"
           >Laptops</a
         >
       </nav>
@@ -37,46 +37,30 @@
       >
         <!-- Product Images -->
         <figure class="product-images md:pr-6">
-          <img src="" alt="" class="big-img w-full h-64 object-contain" />
+          <img src="" alt="" class="big-image w-full h-64 object-contain" />
 
-          <figcaption class="flex gap-4 mt-6 small-img-container">
-            <!-- <img
-              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
-              alt="MacBook front view"
-              class="small-img w-16 h-16 object-contain rounded cursor-pointer border"
-            />
-
-            <img
-              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp"
-              alt="MacBook side view"
-              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
-            />
-
-            <img
-              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
-              alt="MacBook keyboard view"
-              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
-            /> -->
-          </figcaption>
+          <figcaption
+            class="flex gap-4 mt-6 small-image-container"
+          ></figcaption>
         </figure>
 
         <!-- Product Information -->
         <article class="product-info">
-          <section>
-            <h1 class="text-xl font-medium">
-              Apple MacBook Pro 14 Inch Space Grey
-            </h1>
+          <section class="product-heading">
+            <p class="product-title text-xl font-medium">
+              <!-- Apple MacBook Pro 14 Inch Space Grey -->
+            </p>
 
-            <p class="mt-2">
-              <span
+            <p class="product-rating mt-2">
+              <!-- <span
                 class="inline-flex items-center gap-1 bg-primary text-white text-xs px-2 py-1 rounded"
               >
                 <span class="text-lg leading-none">★</span> 3.65
-              </span>
+              </span> -->
             </p>
           </section>
 
-          <ul class="mt-5 space-y-3 text-sm text-gray-500">
+          <ul class="product-highlights mt-5 space-y-3 text-sm text-gray-500">
             <li class="flex gap-1">
               <svg
                 width="20"
@@ -106,7 +90,7 @@
                   fill="#0C68F4"
                 />
               </svg>
-              In stock - 24 left
+              <span><!--In stock - 24 left--></span>
             </li>
             <li class="flex gap-1">
               <svg
@@ -125,7 +109,7 @@
                   fill="#0C68F4"
                 />
               </svg>
-              3 year warranty
+              <span> <!--3 year warranty--></span>
             </li>
             <li class="flex gap-1">
               <svg
@@ -156,11 +140,11 @@
                   fill="#0C68F4"
                 />
               </svg>
-              Ships in 2 weeks
+              <span><!--Ships in 2 weeks--></span>
             </li>
           </ul>
 
-          <dl class="mt-8 space-y-3 text-sm">
+          <dl class="product-meta mt-8 space-y-3 text-sm">
             <div class="flex">
               <dt class="text-gray-500 w-28">Brand</dt>
               <dd>Apple</dd>
@@ -174,44 +158,43 @@
         </article>
 
         <!-- Purchase Information -->
-        <aside class="purchase-card">
-          <section class="border border-gray-100 shadow-sm rounded-xl p-5">
-            <div class="flex justify-between items-center">
-              <h2 class="text-lg font-semibold">$1,906.19</h2>
-              <p class="flex">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M21.5299 10.8699L20.0099 9.34988C19.7499 9.08988 19.5399 8.57988 19.5399 8.21988V6.05988C19.5399 5.17988 18.8199 4.45988 17.9399 4.45988H15.7899C15.4299 4.45988 14.9199 4.24988 14.6599 3.98988L13.1399 2.46988C12.5199 1.84988 11.4999 1.84988 10.8799 2.46988L9.33988 3.98988C9.08988 4.24988 8.57988 4.45988 8.20988 4.45988H6.05988C5.17988 4.45988 4.45988 5.17988 4.45988 6.05988V8.20988C4.45988 8.56988 4.24988 9.07988 3.98988 9.33988L2.46988 10.8599C1.84988 11.4799 1.84988 12.4999 2.46988 13.1199L3.98988 14.6399C4.24988 14.8999 4.45988 15.4099 4.45988 15.7699V17.9199C4.45988 18.7999 5.17988 19.5199 6.05988 19.5199H8.20988C8.56988 19.5199 9.07988 19.7299 9.33988 19.9899L10.8599 21.5099C11.4799 22.1299 12.4999 22.1299 13.1199 21.5099L14.6399 19.9899C14.8999 19.7299 15.4099 19.5199 15.7699 19.5199H17.9199C18.7999 19.5199 19.5199 18.7999 19.5199 17.9199V15.7699C19.5199 15.4099 19.7299 14.8999 19.9899 14.6399L21.5099 13.1199C22.1599 12.5099 22.1599 11.4899 21.5299 10.8699ZM7.99988 8.99988C7.99988 8.44988 8.44988 7.99988 8.99988 7.99988C9.54988 7.99988 9.99988 8.44988 9.99988 8.99988C9.99988 9.54988 9.55988 9.99988 8.99988 9.99988C8.44988 9.99988 7.99988 9.54988 7.99988 8.99988ZM9.52988 15.5299C9.37988 15.6799 9.18988 15.7499 8.99988 15.7499C8.80988 15.7499 8.61988 15.6799 8.46988 15.5299C8.17988 15.2399 8.17988 14.7599 8.46988 14.4699L14.4699 8.46988C14.7599 8.17988 15.2399 8.17988 15.5299 8.46988C15.8199 8.75988 15.8199 9.23988 15.5299 9.52988L9.52988 15.5299ZM14.9999 15.9999C14.4399 15.9999 13.9899 15.5499 13.9899 14.9999C13.9899 14.4499 14.4399 13.9999 14.9899 13.9999C15.5399 13.9999 15.9899 14.4499 15.9899 14.9999C15.9899 15.5499 15.5499 15.9999 14.9999 15.9999Z"
-                    fill="#F45E0C"
-                  />
-                </svg>
-                <span class="text-secondary text-sm p-0.5">-4.69%</span>
-              </p>
-            </div>
+        <aside
+          class="purchase-card border border-gray-100 shadow-sm rounded-xl p-5 h-fit"
+        >
+          <div class="flex justify-between items-center">
+            <h2 class="current-price text-lg font-semibold"></h2>
+            <p class="discount-percentage flex">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M21.5299 10.8699L20.0099 9.34988C19.7499 9.08988 19.5399 8.57988 19.5399 8.21988V6.05988C19.5399 5.17988 18.8199 4.45988 17.9399 4.45988H15.7899C15.4299 4.45988 14.9199 4.24988 14.6599 3.98988L13.1399 2.46988C12.5199 1.84988 11.4999 1.84988 10.8799 2.46988L9.33988 3.98988C9.08988 4.24988 8.57988 4.45988 8.20988 4.45988H6.05988C5.17988 4.45988 4.45988 5.17988 4.45988 6.05988V8.20988C4.45988 8.56988 4.24988 9.07988 3.98988 9.33988L2.46988 10.8599C1.84988 11.4799 1.84988 12.4999 2.46988 13.1199L3.98988 14.6399C4.24988 14.8999 4.45988 15.4099 4.45988 15.7699V17.9199C4.45988 18.7999 5.17988 19.5199 6.05988 19.5199H8.20988C8.56988 19.5199 9.07988 19.7299 9.33988 19.9899L10.8599 21.5099C11.4799 22.1299 12.4999 22.1299 13.1199 21.5099L14.6399 19.9899C14.8999 19.7299 15.4099 19.5199 15.7699 19.5199H17.9199C18.7999 19.5199 19.5199 18.7999 19.5199 17.9199V15.7699C19.5199 15.4099 19.7299 14.8999 19.9899 14.6399L21.5099 13.1199C22.1599 12.5099 22.1599 11.4899 21.5299 10.8699ZM7.99988 8.99988C7.99988 8.44988 8.44988 7.99988 8.99988 7.99988C9.54988 7.99988 9.99988 8.44988 9.99988 8.99988C9.99988 9.54988 9.55988 9.99988 8.99988 9.99988C8.44988 9.99988 7.99988 9.54988 7.99988 8.99988ZM9.52988 15.5299C9.37988 15.6799 9.18988 15.7499 8.99988 15.7499C8.80988 15.7499 8.61988 15.6799 8.46988 15.5299C8.17988 15.2399 8.17988 14.7599 8.46988 14.4699L14.4699 8.46988C14.7599 8.17988 15.2399 8.17988 15.5299 8.46988C15.8199 8.75988 15.8199 9.23988 15.5299 9.52988L9.52988 15.5299ZM14.9999 15.9999C14.4399 15.9999 13.9899 15.5499 13.9899 14.9999C13.9899 14.4499 14.4399 13.9999 14.9899 13.9999C15.5399 13.9999 15.9899 14.4499 15.9899 14.9999C15.9899 15.5499 15.5499 15.9999 14.9999 15.9999Z"
+                  fill="#F45E0C"
+                />
+              </svg>
+            </p>
+          </div>
 
-            <p class="text-xs text-gray-400 mt-1">Original price: $1,999.99</p>
+          <p class="original-price text-xs text-gray-400 mt-1"></p>
 
-            <button
-              class="w-full bg-primary text-white py-2.5 rounded-lg mt-4 hover:bg-blue-700 cursor-pointer"
-            >
-              Buy Now
-            </button>
+          <button
+            class="w-full bg-primary text-white py-2.5 rounded-lg mt-4 hover:bg-blue-700 cursor-pointer"
+          >
+            Buy Now
+          </button>
 
-            <button
-              class="w-full border border-blue-600 text-blue-600 py-2.5 rounded-lg mt-2 hover:bg-blue-50 cursor-pointer"
-            >
-              Add to cart
-            </button>
-          </section>
+          <button
+            class="w-full border border-blue-600 text-blue-600 py-2.5 rounded-lg mt-2 hover:bg-blue-50 cursor-pointer"
+          >
+            Add to cart
+          </button>
         </aside>
       </section>
-      <div
+      <section
         id="sublinks"
         class="z-10 sticky pt-2 top-0 bg-background mt-10 flex gap-8 border-b border-border"
       >
@@ -229,160 +212,46 @@
         <a href="#reviews" class="text-gray-600 pb-3 hover:text-blue-500">
           Reviews
         </a>
-      </div>
+      </section>
       <section id="details" class="pt-6 scroll-mt-10">
         <h2 class="text-lg font-semibold">Product Details</h2>
-        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-gray-500">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit ut
-          eaque, saepe cum tenetur ipsam, error natus eligendi architecto
-          quibusdam pariatur
-        </p>
+        <p
+          class="product-description mt-3 max-w-3xl text-sm leading-relaxed text-gray-500"
+        ></p>
         <dl class="mt-4 max-w-2xl divide-y divide-border text-sm">
           <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">Brand</dt>
-            <dd class="text-gray-600">Apple</dd>
+            <dd class="text-gray-600">-</dd>
           </div>
           <div class="grid grid-cols-2 px-3 py-3">
             <dt class="text-gray-500">Category</dt>
-            <dd class="text-gray-600">Laptops</dd>
+            <dd class="text-gray-600">-</dd>
           </div>
           <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">SKU</dt>
-            <dd class="text-gray-600">LAP-APP-APP-078</dd>
+            <dd class="text-gray-600">-</dd>
           </div>
           <div class="grid grid-cols-2 px-3 py-3">
             <dt class="text-gray-500">Weight</dt>
-            <dd class="text-gray-600">9</dd>
+            <dd class="text-gray-600">-</dd>
           </div>
           <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
             <dt class="text-gray-500">Dimensions (W × H × D)</dt>
-            <dd class="text-gray-600">20.03 × 9.54 × 14.82</dd>
+            <dd class="text-gray-600">-</dd>
           </div>
           <div class="grid grid-cols-2 px-3 py-3">
             <dt class="text-gray-500">Return policy</dt>
-            <dd class="text-gray-600">90 days return policy</dd>
+            <dd class="text-gray-600"></dd>
           </div>
         </dl>
       </section>
-      <section id="similar" class="pt-8 scroll-mt-10">
-        <h2 class="text-lg font-semibold">Similar Products</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article
-            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
-          >
-            <span
-              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
-              >-11.14%</span
-            >
-            <div class="flex h-36 items-center">
-              <div class="laptop">
-                <img
-                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
-                  alt="Apple MacBook Pro 14 Inch Space Grey"
-                  class="w-full h-64 object-contain"
-                />
-              </div>
-            </div>
-            <div class="mt-4 border-t border-gray-100 pt-3">
-              <h3 class="min-h-10 text-sm text-gray-600">
-                Asus Zenbook Pro Dual Screen Laptop
-              </h3>
-              <p class="mt-2 text-xs text-gray-400 line-through">$1,799.99</p>
-              <div class="flex items-center justify-between">
-                <span class="font-medium">$1,599.47</span>
-                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
-                  <span class="text-lg leading-none">★</span> 3.95
-                </p>
-              </div>
-            </div>
-          </article>
-          <article
-            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
-          >
-            <span
-              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
-              >-9.38%</span
-            >
-            <div class="flex h-36 items-center">
-              <div class="laptop">
-                <img
-                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
-                  alt="Apple MacBook Pro 14 Inch Space Grey"
-                  class="w-full h-64 object-contain"
-                />
-              </div>
-            </div>
-            <div class="mt-4 border-t border-gray-100 pt-3">
-              <h3 class="min-h-10 text-sm text-gray-600">
-                Huawei Matebook X Pro
-              </h3>
-              <p class="mt-2 text-xs text-gray-400 line-through">$1,399.99</p>
-              <div class="flex items-center justify-between">
-                <span class="font-medium">$1,268.67</span>
-                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
-                  <span class="text-lg leading-none">★</span> 4.98
-                </p>
-              </div>
-            </div>
-          </article>
-          <article
-            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
-          >
-            <span
-              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
-              >-6.55%</span
-            >
-            <div class="flex h-36 items-center">
-              <div class="laptop">
-                <img
-                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
-                  alt="Apple MacBook Pro 14 Inch Space Grey"
-                  class="w-full h-64 object-contain"
-                />
-              </div>
-            </div>
-            <div class="mt-4 border-t border-gray-100 pt-3">
-              <h3 class="min-h-10 text-sm text-gray-600">Lenovo Yoga 920</h3>
-              <p class="mt-2 text-xs text-gray-400 line-through">$1,099.99</p>
-              <div class="flex items-center justify-between">
-                <span class="font-medium">$1,027.94</span>
-                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
-                  <span class="text-lg leading-none">★</span>
-                  2.86
-                </p>
-              </div>
-            </div>
-          </article>
-          <article
-            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
-          >
-            <span
-              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
-              >-11.89%</span
-            >
-            <div class="flex h-36 items-center">
-              <div class="laptop">
-                <img
-                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
-                  alt="Apple MacBook Pro 14 Inch Space Grey"
-                  class="w-full h-64 object-contain"
-                />
-              </div>
-            </div>
-            <div class="mt-4 border-t border-gray-100 pt-3">
-              <h3 class="min-h-10 text-sm text-gray-600">
-                New DELL XPS 13 9300 Laptop
-              </h3>
-              <p class="mt-2 text-xs text-gray-400 line-through">$1,499.99</p>
-              <div class="flex items-center justify-between">
-                <span class="font-medium">$1,321.64</span>
-                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
-                  <span class="text-lg leading-none">★</span> 2.67
-                </p>
-              </div>
-            </div>
-          </article>
-        </div>
+      <section
+        id="similar"
+        class="pt-8 scroll-mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        <h2 class="mb-4 text-lg font-semibold col-span-full">
+          Similar Products
+        </h2>
       </section>
       <section
         id="reviews"
@@ -401,41 +270,57 @@
               role="group"
               aria-label="Choose rating"
             >
-              <label class="cursor-pointer">
-                <input
-                  type="radio"
-                  required
-                  name="rating"
-                  value="1"
-                  class="sr-only"
-                />
-                ☆
-              </label>
+              <input
+                id="1star"
+                type="radio"
+                name="rating"
+                value="1"
+                class="sr-only"
+                required
+              />
+              <label for="1star" class="cursor-pointer">☆</label>
 
-              <label class="cursor-pointer">
-                <input type="radio" name="rating" value="2" class="sr-only" />
-                ☆
-              </label>
+              <input
+                id="2star"
+                type="radio"
+                name="rating"
+                value="2"
+                class="sr-only"
+              />
+              <label for="2star" class="cursor-pointer">☆</label>
 
-              <label class="cursor-pointer">
-                <input type="radio" name="rating" value="3" class="sr-only" />
-                ☆
-              </label>
+              <input
+                id="3star"
+                type="radio"
+                name="rating"
+                value="3"
+                class="sr-only"
+              />
+              <label for="3star" class="cursor-pointer">☆</label>
 
-              <label class="cursor-pointer">
-                <input type="radio" name="rating" value="4" class="sr-only" />
-                ☆
-              </label>
+              <input
+                id="4star"
+                type="radio"
+                name="rating"
+                value="4"
+                class="sr-only"
+              />
+              <label for="4star" class="cursor-pointer">☆</label>
 
-              <label class="cursor-pointer">
-                <input type="radio" name="rating" value="5" class="sr-only" />
-                ☆
-              </label>
+              <input
+                id="5star"
+                type="radio"
+                name="rating"
+                value="5"
+                class="sr-only"
+              />
+              <label for="5star" class="cursor-pointer">☆</label>
             </div>
             <input
               required
               id="reviewInput"
               type="text"
+              name="comment"
               placeholder="Write your review"
               class="w-full rounded-md border border-gray-300 px-3 py-2.5 text-xs outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
             />
@@ -450,71 +335,12 @@
             </p>
           </form>
         </div>
-        <div id="reviewList" class="space-y-2 md:col-span-9">
-          <article class="rounded-lg border border-gray-100 bg-pale p-4">
-            <div class="flex items-center gap-3">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
-              >
-                HE
-              </p>
-              <div>
-                <h3 class="text-sm font-semibold">Hazel Evans</h3>
-                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
-              </div>
-              <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
-                >★ 5</span
-              >
-            </div>
-            <p class="mt-3 text-sm text-gray-600">
-              Very happy with my purchase!
-            </p>
-          </article>
-          <article class="rounded-lg border border-gray-100 bg-pale p-4">
-            <div class="flex items-center gap-3">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
-              >
-                CW
-              </p>
-              <div>
-                <h3 class="text-sm font-semibold">Christopher West</h3>
-                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
-              </div>
-              <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
-                >★ 5</span
-              >
-            </div>
-            <p class="mt-3 text-sm text-gray-600">
-              Very happy with my purchase!
-            </p>
-          </article>
-          <article class="rounded-lg border border-gray-100 bg-pale p-4">
-            <div class="flex items-center gap-3">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
-              >
-                AG
-              </p>
-              <div>
-                <h3 class="text-sm font-semibold">Aubrey Garcia</h3>
-                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
-              </div>
-              <span
-                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
-                >★ 4</span
-              >
-            </div>
-            <p class="mt-3 text-sm text-gray-600">Very satisfied!</p>
-          </article>
-        </div>
+        <div id="reviewList" class="space-y-2 md:col-span-9"></div>
       </section>
     </main>
 
     <!-- Shared Footer -->
-    <div id="footer"></div>
+    <footer id="footer"></footer>
     <!-- <script type="module" src="../js/services/storage.service.js"></script> -->
     <script type="module" src="../js/pages/product-details.js"></script>
   </body>
