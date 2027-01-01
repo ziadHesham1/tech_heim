@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in | Tech Heim</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <script src="../js/services/theme.service.js" defer></script>
+    <script type="module" src="../js/pages/login.js"></script>
+  </head>
+  <body>
+    <main class="flex min-h-screen">
+      <section class="relative hidden w-1/3 flex-col overflow-hidden bg-primary/12 p-16 lg:flex">
+        <a href="../index.html" class="flex items-center gap-3 text-2xl font-medium">
+          <svg class="h-10 w-10 fill-none stroke-primary" viewBox="0 0 40 42" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path stroke-width="1.4" d="M32 7.5 19.3.8 1.2 12.2V40h21.3" />
+            <path stroke-width=".8" d="M16 20.7h10.3v-9.5M12.8 24.8h23.4v-4.2M12.3 28.8h22.9M15.5 32.8h12V38h3.2" />
+            <g class="stroke-secondary">
+              <circle cx="26.3" cy="9.3" r="1.9" />
+              <circle cx="36.2" cy="18.6" r="1.9" />
+              <circle cx="37.2" cy="28.8" r="1.9" />
+              <circle cx="32.7" cy="38" r="1.9" />
+            </g>
+          </svg>
+          Tech Heim
+        </a>
+
+        <div class="my-auto">
+          <p class="text-sm font-medium text-primary">THE TECH HEIM STORE</p>
+          <p class="mt-6 text-5xl leading-tight font-medium xl:text-[56px]">Join the digital revolution.</p>
+          <p class="mt-6 text-lg">Track orders, save favorites, and check out faster.</p>
+        </div>
+
+        <svg class="absolute right-4 bottom-6 h-78 w-78 fill-none stroke-primary/25" viewBox="0 0 312 312" aria-hidden="true">
+          <circle cx="156" cy="156" r="155" />
+          <circle cx="156" cy="156" r="124" />
+          <circle cx="156" cy="156" r="92" />
+        </svg>
+      </section>
+
+      <section class="flex flex-1 flex-col px-6 py-6 lg:justify-center">
+        <div class="mx-auto flex w-full max-w-110 flex-col">
+          <div class="mb-8 lg:hidden">
+            <a href="../index.html" class="inline-block text-2xl" aria-label="Back to home">&larr;</a>
+            <p class="text-center text-2xl font-medium text-primary">Tech Heim</p>
+          </div>
+
+          <div class="order-2 mt-10 text-center lg:order-1 lg:mt-0 lg:text-left">
+            <h1 class="text-2xl font-medium lg:text-[40px] lg:leading-tight">Log in to Tech Heim</h1>
+            <p class="mt-2">Log in to manage your orders and saved items.</p>
+          </div>
+
+          <nav class="order-1 flex text-center text-lg lg:order-2 lg:mt-6 lg:text-xl">
+            <a href="./login.html" class="flex-1 border-b-2 border-primary pb-2 text-primary" aria-current="page">Log in</a>
+            <a href="./createAccount.html" class="flex-1 border-b-2 border-border pb-2">Create Account</a>
+          </nav>
+
+          <form id="login-form" class="order-3 mt-5 flex flex-col gap-4">
+            <div class="relative">
+              <svg class="absolute top-3 left-3 h-6 w-6 fill-none stroke-border" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3.5" width="20" height="17" rx="4" />
+                <path d="m7 9 3.5 2.6a2.5 2.5 0 0 0 3 0L17 9" />
+              </svg>
+              <input type="email" name="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email" required
+                class="h-12 w-full rounded-base border border-border bg-background pr-4 pl-11 outline-none focus:border-primary" />
+            </div>
+
+            <div class="relative">
+              <span class="absolute top-3 left-3 h-6 w-6 bg-border mask-[url(../assets/icons/key.svg)]" aria-hidden="true"></span>
+              <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required
+                class="h-12 w-full rounded-base border border-border bg-background px-11 outline-none focus:border-primary" />
+              <svg class="absolute top-3 right-3 h-6 w-6 fill-none stroke-border" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M21 3 3 21" />
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex items-center gap-3">
+                <input type="checkbox" name="remember" class="h-5 w-5 accent-primary" />
+                Keep me logged in
+              </label>
+              <a href="#" class="text-primary">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="h-12 cursor-pointer rounded-base bg-primary text-white transition hover:opacity-90">Log In</button>
+          </form>
+
+          <p class="order-4 mt-8 text-center">
+            Don't have an account?
+            <a href="./createAccount.html" class="ml-3 text-primary">sign up</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

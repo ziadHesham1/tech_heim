@@ -14,6 +14,7 @@ const validateUser = (userdata, login = false) => {
 const validateUserName = (username) => {
   return username.length > 2;
 };
+
 const validatePassword = (password) => {
   return password.length > 7;
 };

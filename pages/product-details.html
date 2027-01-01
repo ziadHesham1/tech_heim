@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <link rel="stylesheet" href="../css/pages/product-details.css" />
+
+    <!-- Navbar and Footer CSS -->
+    <link rel="stylesheet" href="../css/components/navbar.css" />
+    <link rel="stylesheet" href="../css/components/footer.css">
+    <script src="../js/services/theme.service.js" defer></script>
+        <!-- Shared Navbar -->
+    <script type="module" src="../js/components/layout.js"></script>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  </head>
+  <body id="top" class="bg-background text-foreground">
+
+    <!-- Shared Navbar -->
+    <div id="navbar"></div>
+    <main class="relative mx-auto max-w-295 px-5 py-7 sm:px-8 lg:px-10">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex items-center gap-1 mb-7 text-sm text-gray-400"
+      >
+        <a href="../index.html" class="hover:text-primary">Home</a>
+        <span class="text-2xl">›</span>
+        <a href="../pages/products.html" class="hover:text-primary">Products</a>
+        <span class="text-2xl">›</span>
+        <a href="./products.html?category=laptops" class="border-b text-primary border-primary pb-0.5"
+          >Laptops</a
+        >
+      </nav>
+      <section
+        class="overview grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <!-- Product Images -->
+        <figure class="product-images md:pr-6">
+          <img src="" alt="" class="big-img w-full h-64 object-contain" />
+
+          <figcaption class="flex gap-4 mt-6 small-img-container">
+            <!-- <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+              alt="MacBook front view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer border"
+            />
+
+            <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp"
+              alt="MacBook side view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
+            />
+
+            <img
+              src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+              alt="MacBook keyboard view"
+              class="small-img w-16 h-16 object-contain rounded cursor-pointer"
+            /> -->
+          </figcaption>
+        </figure>
+
+        <!-- Product Information -->
+        <article class="product-info">
+          <section>
+            <h1 class="text-xl font-medium">
+              Apple MacBook Pro 14 Inch Space Grey
+            </h1>
+
+            <p class="mt-2">
+              <span
+                class="inline-flex items-center gap-1 bg-primary text-white text-xs px-2 py-1 rounded"
+              >
+                <span class="text-lg leading-none">★</span> 3.65
+              </span>
+            </p>
+          </section>
+
+          <ul class="mt-5 space-y-3 text-sm text-gray-500">
+            <li class="flex gap-1">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.25 18.9584H7.74997C3.6333 18.9584 1.8833 17.2001 1.8833 13.0918V9.3501C1.8833 9.00843 2.16663 8.7251 2.5083 8.7251C2.84997 8.7251 3.1333 9.00843 3.1333 9.3501V13.0918C3.1333 16.5001 4.34163 17.7084 7.74997 17.7084H12.2416C15.65 17.7084 16.8583 16.5001 16.8583 13.0918V9.3501C16.8583 9.00843 17.1416 8.7251 17.4833 8.7251C17.825 8.7251 18.1083 9.00843 18.1083 9.3501V13.0918C18.1166 17.2001 16.3583 18.9584 12.25 18.9584Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M10.0002 10.6251C9.0835 10.6251 8.25016 10.2667 7.6585 9.60841C7.06683 8.95008 6.79183 8.09175 6.8835 7.17508L7.44183 1.60841C7.47516 1.29175 7.74183 1.04175 8.06683 1.04175H11.9585C12.2835 1.04175 12.5502 1.28341 12.5835 1.60841L13.1418 7.17508C13.2335 8.09175 12.9585 8.95008 12.3668 9.60841C11.7502 10.2667 10.9168 10.6251 10.0002 10.6251ZM8.62516 2.29175L8.12516 7.30008C8.06683 7.85841 8.2335 8.38341 8.5835 8.76675C9.29183 9.55008 10.7085 9.55008 11.4168 8.76675C11.7668 8.37508 11.9335 7.85008 11.8752 7.30008L11.3752 2.29175H8.62516Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M15.2585 10.6251C13.5668 10.6251 12.0585 9.25841 11.8835 7.57508L11.3002 1.73341C11.2835 1.55841 11.3418 1.38341 11.4585 1.25008C11.5752 1.11675 11.7418 1.04175 11.9252 1.04175H14.4668C16.9168 1.04175 18.0585 2.06675 18.4002 4.58341L18.6335 6.90008C18.7335 7.88341 18.4335 8.81675 17.7918 9.52508C17.1502 10.2334 16.2502 10.6251 15.2585 10.6251ZM12.6168 2.29175L13.1335 7.45008C13.2418 8.49175 14.2085 9.37508 15.2585 9.37508C15.8918 9.37508 16.4585 9.13342 16.8668 8.69175C17.2668 8.25008 17.4502 7.65841 17.3918 7.02508L17.1585 4.73341C16.9002 2.85008 16.2918 2.29175 14.4668 2.29175H12.6168V2.29175Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M4.70002 10.6251C3.70835 10.6251 2.80835 10.2334 2.16668 9.52508C1.52502 8.81675 1.22502 7.88341 1.32502 6.90008L1.55002 4.60841C1.90002 2.06675 3.04168 1.04175 5.49168 1.04175H8.03335C8.20835 1.04175 8.37502 1.11675 8.50002 1.25008C8.62502 1.38341 8.67502 1.55841 8.65835 1.73341L8.07502 7.57508C7.90002 9.25841 6.39168 10.6251 4.70002 10.6251ZM5.49168 2.29175C3.66668 2.29175 3.05835 2.84175 2.79168 4.75008L2.56668 7.02508C2.50002 7.65841 2.69168 8.25008 3.09168 8.69175C3.49168 9.13342 4.05835 9.37508 4.70002 9.37508C5.75002 9.37508 6.72502 8.49175 6.82502 7.45008L7.34168 2.29175H5.49168V2.29175Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M12.0832 18.9584H7.9165C7.57484 18.9584 7.2915 18.6751 7.2915 18.3334V16.2501C7.2915 14.5001 8.24984 13.5417 9.99984 13.5417C11.7498 13.5417 12.7082 14.5001 12.7082 16.2501V18.3334C12.7082 18.6751 12.4248 18.9584 12.0832 18.9584ZM8.5415 17.7084H11.4582V16.2501C11.4582 15.2001 11.0498 14.7917 9.99984 14.7917C8.94984 14.7917 8.5415 15.2001 8.5415 16.2501V17.7084Z"
+                  fill="#0C68F4"
+                />
+              </svg>
+              In stock - 24 left
+            </li>
+            <li class="flex gap-1">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M8.99163 12.6416C8.82497 12.6416 8.66663 12.5749 8.54997 12.4582L6.5333 10.4416C6.29163 10.1999 6.29163 9.7999 6.5333 9.55824C6.77497 9.31657 7.17497 9.31657 7.41663 9.55824L8.99163 11.1332L12.575 7.5499C12.8166 7.30824 13.2166 7.30824 13.4583 7.5499C13.7 7.79157 13.7 8.19157 13.4583 8.43324L9.4333 12.4582C9.31663 12.5749 9.1583 12.6416 8.99163 12.6416Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M10.0001 18.9584C9.47507 18.9584 8.95007 18.7834 8.54173 18.4334L7.22507 17.3001C7.09173 17.1834 6.7584 17.0667 6.5834 17.0667H5.15006C3.91673 17.0667 2.91673 16.0667 2.91673 14.8334V13.4084C2.91673 13.2334 2.80007 12.9084 2.6834 12.7751L1.5584 11.4501C0.875065 10.6417 0.875065 9.36675 1.5584 8.55841L2.6834 7.23341C2.80007 7.10008 2.91673 6.77508 2.91673 6.60008V5.16675C2.91673 3.93341 3.91673 2.93341 5.15006 2.93341H6.59173C6.76673 2.93341 7.10007 2.80841 7.2334 2.70008L8.55007 1.56675C9.36673 0.866748 10.6417 0.866748 11.4584 1.56675L12.7751 2.70008C12.9084 2.81675 13.2417 2.93341 13.4167 2.93341H14.8334C16.0667 2.93341 17.0667 3.93341 17.0667 5.16675V6.58341C17.0667 6.75841 17.1917 7.09175 17.3084 7.22508L18.4417 8.54175C19.1417 9.35841 19.1417 10.6334 18.4417 11.4501L17.3084 12.7667C17.1917 12.9001 17.0667 13.2334 17.0667 13.4084V14.8251C17.0667 16.0584 16.0667 17.0584 14.8334 17.0584H13.4167C13.2417 17.0584 12.9084 17.1834 12.7751 17.2917L11.4584 18.4251C11.0501 18.7834 10.5251 18.9584 10.0001 18.9584ZM5.15006 4.18341C4.6084 4.18341 4.16673 4.62508 4.16673 5.16675V6.59175C4.16673 7.06675 3.94173 7.67508 3.6334 8.03341L2.5084 9.35841C2.21673 9.70008 2.21673 10.2917 2.5084 10.6334L3.6334 11.9584C3.94173 12.3251 4.16673 12.9251 4.16673 13.4001V14.8251C4.16673 15.3667 4.6084 15.8084 5.15006 15.8084H6.59173C7.07507 15.8084 7.6834 16.0334 8.05007 16.3501L9.36673 17.4834C9.7084 17.7751 10.3084 17.7751 10.6501 17.4834L11.9667 16.3501C12.3334 16.0417 12.9417 15.8084 13.4251 15.8084H14.8417C15.3834 15.8084 15.8251 15.3667 15.8251 14.8251V13.4084C15.8251 12.9251 16.0501 12.3167 16.3667 11.9501L17.5001 10.6334C17.7917 10.2917 17.7917 9.69175 17.5001 9.35008L16.3667 8.03341C16.0501 7.66675 15.8251 7.05841 15.8251 6.57508V5.16675C15.8251 4.62508 15.3834 4.18341 14.8417 4.18341H13.4251C12.9417 4.18341 12.3334 3.95841 11.9667 3.64175L10.6501 2.50841C10.3084 2.21675 9.7084 2.21675 9.36673 2.50841L8.05007 3.65008C7.6834 3.95841 7.06673 4.18341 6.59173 4.18341H5.15006Z"
+                  fill="#0C68F4"
+                />
+              </svg>
+              3 year warranty
+            </li>
+            <li class="flex gap-1">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10.8332 12.2917H1.6665C1.32484 12.2917 1.0415 12.0084 1.0415 11.6667V5.00008C1.0415 2.81675 2.8165 1.04175 4.99984 1.04175H12.4998C12.8415 1.04175 13.1248 1.32508 13.1248 1.66675V10.0001C13.1248 11.2667 12.0998 12.2917 10.8332 12.2917ZM2.2915 11.0417H10.8332C11.4082 11.0417 11.8748 10.5751 11.8748 10.0001V2.29175H4.99984C3.50817 2.29175 2.2915 3.50841 2.2915 5.00008V11.0417Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M15.8332 17.2917H14.9998C14.6582 17.2917 14.3748 17.0084 14.3748 16.6667C14.3748 16.0917 13.9082 15.6251 13.3332 15.6251C12.7582 15.6251 12.2915 16.0917 12.2915 16.6667C12.2915 17.0084 12.0082 17.2917 11.6665 17.2917H8.33317C7.9915 17.2917 7.70817 17.0084 7.70817 16.6667C7.70817 16.0917 7.2415 15.6251 6.6665 15.6251C6.0915 15.6251 5.62484 16.0917 5.62484 16.6667C5.62484 17.0084 5.3415 17.2917 4.99984 17.2917H4.1665C2.4415 17.2917 1.0415 15.8917 1.0415 14.1667V11.6667C1.0415 11.3251 1.32484 11.0417 1.6665 11.0417H10.8332C11.4082 11.0417 11.8748 10.5751 11.8748 10.0001V4.16675C11.8748 3.82508 12.1582 3.54175 12.4998 3.54175H14.0332C14.8582 3.54175 15.6165 3.98343 16.0248 4.70009L17.4498 7.19175C17.5582 7.38342 17.5582 7.62509 17.4498 7.81675C17.3415 8.00842 17.1332 8.12508 16.9082 8.12508H15.8332C15.7165 8.12508 15.6248 8.21675 15.6248 8.33341V10.8334C15.6248 10.9501 15.7165 11.0417 15.8332 11.0417H18.3332C18.6748 11.0417 18.9582 11.3251 18.9582 11.6667V14.1667C18.9582 15.8917 17.5582 17.2917 15.8332 17.2917ZM15.5415 16.0417H15.8332C16.8665 16.0417 17.7082 15.2001 17.7082 14.1667V12.2917H15.8332C15.0332 12.2917 14.3748 11.6334 14.3748 10.8334V8.33341C14.3748 7.53341 15.0248 6.87508 15.8332 6.87508L14.9415 5.31675C14.7582 4.99175 14.4082 4.79175 14.0332 4.79175H13.1248V10.0001C13.1248 11.2667 12.0998 12.2917 10.8332 12.2917H2.2915V14.1667C2.2915 15.2001 3.13317 16.0417 4.1665 16.0417H4.45818C4.73318 15.0834 5.6165 14.3751 6.6665 14.3751C7.7165 14.3751 8.59983 15.0834 8.87483 16.0417H11.1332C11.4082 15.0834 12.2915 14.3751 13.3415 14.3751C14.3915 14.3751 15.2665 15.0834 15.5415 16.0417Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M6.66667 18.9583C5.4 18.9583 4.375 17.9333 4.375 16.6667C4.375 15.4 5.4 14.375 6.66667 14.375C7.93333 14.375 8.95833 15.4 8.95833 16.6667C8.95833 17.9333 7.93333 18.9583 6.66667 18.9583ZM6.66667 15.625C6.09167 15.625 5.625 16.0917 5.625 16.6667C5.625 17.2417 6.09167 17.7083 6.66667 17.7083C7.24167 17.7083 7.70833 17.2417 7.70833 16.6667C7.70833 16.0917 7.24167 15.625 6.66667 15.625Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M13.3332 18.9583C12.0665 18.9583 11.0415 17.9333 11.0415 16.6667C11.0415 15.4 12.0665 14.375 13.3332 14.375C14.5998 14.375 15.6248 15.4 15.6248 16.6667C15.6248 17.9333 14.5998 18.9583 13.3332 18.9583ZM13.3332 15.625C12.7582 15.625 12.2915 16.0917 12.2915 16.6667C12.2915 17.2417 12.7582 17.7083 13.3332 17.7083C13.9082 17.7083 14.3748 17.2417 14.3748 16.6667C14.3748 16.0917 13.9082 15.625 13.3332 15.625Z"
+                  fill="#0C68F4"
+                />
+                <path
+                  d="M18.3333 12.2917H15.8333C15.0333 12.2917 14.375 11.6333 14.375 10.8333V8.33333C14.375 7.53333 15.0333 6.875 15.8333 6.875H16.9083C17.1333 6.875 17.3417 6.99167 17.45 7.19167L18.875 9.69167C18.925 9.78334 18.9583 9.89167 18.9583 10V11.6667C18.9583 12.0083 18.675 12.2917 18.3333 12.2917ZM15.8333 8.125C15.7167 8.125 15.625 8.21667 15.625 8.33333V10.8333C15.625 10.95 15.7167 11.0417 15.8333 11.0417H17.7083V10.1667L16.5417 8.125H15.8333Z"
+                  fill="#0C68F4"
+                />
+              </svg>
+              Ships in 2 weeks
+            </li>
+          </ul>
+
+          <dl class="mt-8 space-y-3 text-sm">
+            <div class="flex">
+              <dt class="text-gray-500 w-28">Brand</dt>
+              <dd>Apple</dd>
+            </div>
+
+            <div class="flex">
+              <dt class="text-gray-500 w-28">Category</dt>
+              <dd>Laptops</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Purchase Information -->
+        <aside class="purchase-card">
+          <section class="border border-gray-100 shadow-sm rounded-xl p-5">
+            <div class="flex justify-between items-center">
+              <h2 class="text-lg font-semibold">$1,906.19</h2>
+              <p class="flex">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M21.5299 10.8699L20.0099 9.34988C19.7499 9.08988 19.5399 8.57988 19.5399 8.21988V6.05988C19.5399 5.17988 18.8199 4.45988 17.9399 4.45988H15.7899C15.4299 4.45988 14.9199 4.24988 14.6599 3.98988L13.1399 2.46988C12.5199 1.84988 11.4999 1.84988 10.8799 2.46988L9.33988 3.98988C9.08988 4.24988 8.57988 4.45988 8.20988 4.45988H6.05988C5.17988 4.45988 4.45988 5.17988 4.45988 6.05988V8.20988C4.45988 8.56988 4.24988 9.07988 3.98988 9.33988L2.46988 10.8599C1.84988 11.4799 1.84988 12.4999 2.46988 13.1199L3.98988 14.6399C4.24988 14.8999 4.45988 15.4099 4.45988 15.7699V17.9199C4.45988 18.7999 5.17988 19.5199 6.05988 19.5199H8.20988C8.56988 19.5199 9.07988 19.7299 9.33988 19.9899L10.8599 21.5099C11.4799 22.1299 12.4999 22.1299 13.1199 21.5099L14.6399 19.9899C14.8999 19.7299 15.4099 19.5199 15.7699 19.5199H17.9199C18.7999 19.5199 19.5199 18.7999 19.5199 17.9199V15.7699C19.5199 15.4099 19.7299 14.8999 19.9899 14.6399L21.5099 13.1199C22.1599 12.5099 22.1599 11.4899 21.5299 10.8699ZM7.99988 8.99988C7.99988 8.44988 8.44988 7.99988 8.99988 7.99988C9.54988 7.99988 9.99988 8.44988 9.99988 8.99988C9.99988 9.54988 9.55988 9.99988 8.99988 9.99988C8.44988 9.99988 7.99988 9.54988 7.99988 8.99988ZM9.52988 15.5299C9.37988 15.6799 9.18988 15.7499 8.99988 15.7499C8.80988 15.7499 8.61988 15.6799 8.46988 15.5299C8.17988 15.2399 8.17988 14.7599 8.46988 14.4699L14.4699 8.46988C14.7599 8.17988 15.2399 8.17988 15.5299 8.46988C15.8199 8.75988 15.8199 9.23988 15.5299 9.52988L9.52988 15.5299ZM14.9999 15.9999C14.4399 15.9999 13.9899 15.5499 13.9899 14.9999C13.9899 14.4499 14.4399 13.9999 14.9899 13.9999C15.5399 13.9999 15.9899 14.4499 15.9899 14.9999C15.9899 15.5499 15.5499 15.9999 14.9999 15.9999Z"
+                    fill="#F45E0C"
+                  />
+                </svg>
+                <span class="text-secondary text-sm p-0.5">-4.69%</span>
+              </p>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-1">Original price: $1,999.99</p>
+
+            <button
+              class="w-full bg-primary text-white py-2.5 rounded-lg mt-4 hover:bg-blue-700 cursor-pointer"
+            >
+              Buy Now
+            </button>
+
+            <button
+              class="w-full border border-blue-600 text-blue-600 py-2.5 rounded-lg mt-2 hover:bg-blue-50 cursor-pointer"
+            >
+              Add to cart
+            </button>
+          </section>
+        </aside>
+      </section>
+      <div
+        id="sublinks"
+        class="z-10 sticky pt-2 top-0 bg-background mt-10 flex gap-8 border-b border-border"
+      >
+        <a
+          href="#details"
+          class="text-blue-500 border-b-2 border-blue-500 pb-3"
+        >
+          Product Details
+        </a>
+
+        <a href="#similar" class="text-gray-600 pb-3 hover:text-blue-500">
+          Similar Products
+        </a>
+
+        <a href="#reviews" class="text-gray-600 pb-3 hover:text-blue-500">
+          Reviews
+        </a>
+      </div>
+      <section id="details" class="pt-6 scroll-mt-10">
+        <h2 class="text-lg font-semibold">Product Details</h2>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-gray-500">
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit ut
+          eaque, saepe cum tenetur ipsam, error natus eligendi architecto
+          quibusdam pariatur
+        </p>
+        <dl class="mt-4 max-w-2xl divide-y divide-border text-sm">
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
+            <dt class="text-gray-500">Brand</dt>
+            <dd class="text-gray-600">Apple</dd>
+          </div>
+          <div class="grid grid-cols-2 px-3 py-3">
+            <dt class="text-gray-500">Category</dt>
+            <dd class="text-gray-600">Laptops</dd>
+          </div>
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
+            <dt class="text-gray-500">SKU</dt>
+            <dd class="text-gray-600">LAP-APP-APP-078</dd>
+          </div>
+          <div class="grid grid-cols-2 px-3 py-3">
+            <dt class="text-gray-500">Weight</dt>
+            <dd class="text-gray-600">9</dd>
+          </div>
+          <div class="grid grid-cols-2 rounded-md bg-foreground/5 px-3 py-3">
+            <dt class="text-gray-500">Dimensions (W × H × D)</dt>
+            <dd class="text-gray-600">20.03 × 9.54 × 14.82</dd>
+          </div>
+          <div class="grid grid-cols-2 px-3 py-3">
+            <dt class="text-gray-500">Return policy</dt>
+            <dd class="text-gray-600">90 days return policy</dd>
+          </div>
+        </dl>
+      </section>
+      <section id="similar" class="pt-8 scroll-mt-10">
+        <h2 class="text-lg font-semibold">Similar Products</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article
+            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
+          >
+            <span
+              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
+              >-11.14%</span
+            >
+            <div class="flex h-36 items-center">
+              <div class="laptop">
+                <img
+                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+                  alt="Apple MacBook Pro 14 Inch Space Grey"
+                  class="w-full h-64 object-contain"
+                />
+              </div>
+            </div>
+            <div class="mt-4 border-t border-gray-100 pt-3">
+              <h3 class="min-h-10 text-sm text-gray-600">
+                Asus Zenbook Pro Dual Screen Laptop
+              </h3>
+              <p class="mt-2 text-xs text-gray-400 line-through">$1,799.99</p>
+              <div class="flex items-center justify-between">
+                <span class="font-medium">$1,599.47</span>
+                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
+                  <span class="text-lg leading-none">★</span> 3.95
+                </p>
+              </div>
+            </div>
+          </article>
+          <article
+            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
+          >
+            <span
+              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
+              >-9.38%</span
+            >
+            <div class="flex h-36 items-center">
+              <div class="laptop">
+                <img
+                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+                  alt="Apple MacBook Pro 14 Inch Space Grey"
+                  class="w-full h-64 object-contain"
+                />
+              </div>
+            </div>
+            <div class="mt-4 border-t border-gray-100 pt-3">
+              <h3 class="min-h-10 text-sm text-gray-600">
+                Huawei Matebook X Pro
+              </h3>
+              <p class="mt-2 text-xs text-gray-400 line-through">$1,399.99</p>
+              <div class="flex items-center justify-between">
+                <span class="font-medium">$1,268.67</span>
+                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
+                  <span class="text-lg leading-none">★</span> 4.98
+                </p>
+              </div>
+            </div>
+          </article>
+          <article
+            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
+          >
+            <span
+              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
+              >-6.55%</span
+            >
+            <div class="flex h-36 items-center">
+              <div class="laptop">
+                <img
+                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+                  alt="Apple MacBook Pro 14 Inch Space Grey"
+                  class="w-full h-64 object-contain"
+                />
+              </div>
+            </div>
+            <div class="mt-4 border-t border-gray-100 pt-3">
+              <h3 class="min-h-10 text-sm text-gray-600">Lenovo Yoga 920</h3>
+              <p class="mt-2 text-xs text-gray-400 line-through">$1,099.99</p>
+              <div class="flex items-center justify-between">
+                <span class="font-medium">$1,027.94</span>
+                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
+                  <span class="text-lg leading-none">★</span>
+                  2.86
+                </p>
+              </div>
+            </div>
+          </article>
+          <article
+            class="product-card relative rounded-lg border border-gray-100 p-3 shadow-soft"
+          >
+            <span
+              class="absolute left-0 top-3 rounded-r bg-orange-100 px-2 py-1 text-xs text-orange-500"
+              >-11.89%</span
+            >
+            <div class="flex h-36 items-center">
+              <div class="laptop">
+                <img
+                  src="https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp"
+                  alt="Apple MacBook Pro 14 Inch Space Grey"
+                  class="w-full h-64 object-contain"
+                />
+              </div>
+            </div>
+            <div class="mt-4 border-t border-gray-100 pt-3">
+              <h3 class="min-h-10 text-sm text-gray-600">
+                New DELL XPS 13 9300 Laptop
+              </h3>
+              <p class="mt-2 text-xs text-gray-400 line-through">$1,499.99</p>
+              <div class="flex items-center justify-between">
+                <span class="font-medium">$1,321.64</span>
+                <p class="inline-flex gap-1 text-sm font-semibold text-primary">
+                  <span class="text-lg leading-none">★</span> 2.67
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        id="reviews"
+        class="grid grid-cols-1 gap-6 pt-9 md:grid-cols-12 scroll-mt-10"
+      >
+        <div class="md:col-span-3">
+          <h2 class="text-lg font-semibold">Product Reviews</h2>
+          <p class="mt-4 text-sm text-gray-600">
+            Share your experience with this product.
+          </p>
+          <form id="reviewForm" class="mt-4">
+            <label class="text-xs text-gray-500">Your rating</label>
+            <div
+              id="starsContainer"
+              class="w-fit my-2 inline-flex gap-1 text-xl text-blue-600"
+              role="group"
+              aria-label="Choose rating"
+            >
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  required
+                  name="rating"
+                  value="1"
+                  class="sr-only"
+                />
+                ☆
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="2" class="sr-only" />
+                ☆
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="3" class="sr-only" />
+                ☆
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="4" class="sr-only" />
+                ☆
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="rating" value="5" class="sr-only" />
+                ☆
+              </label>
+            </div>
+            <input
+              required
+              id="reviewInput"
+              type="text"
+              placeholder="Write your review"
+              class="w-full rounded-md border border-gray-300 px-3 py-2.5 text-xs outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+            />
+            <button
+              type="submit"
+              class="cursor-pointer mt-2 w-full rounded-md border border-blue-700 px-4 py-2.5 text-sm text-blue-700 hover:bg-blue-50"
+            >
+              Submit review
+            </button>
+            <p id="reviewError" class="mt-2 hidden text-xs text-red-500">
+              Please enter a review and select a rating.
+            </p>
+          </form>
+        </div>
+        <div id="reviewList" class="space-y-2 md:col-span-9">
+          <article class="rounded-lg border border-gray-100 bg-pale p-4">
+            <div class="flex items-center gap-3">
+              <p
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
+              >
+                HE
+              </p>
+              <div>
+                <h3 class="text-sm font-semibold">Hazel Evans</h3>
+                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
+              </div>
+              <span
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
+                >★ 5</span
+              >
+            </div>
+            <p class="mt-3 text-sm text-gray-600">
+              Very happy with my purchase!
+            </p>
+          </article>
+          <article class="rounded-lg border border-gray-100 bg-pale p-4">
+            <div class="flex items-center gap-3">
+              <p
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
+              >
+                CW
+              </p>
+              <div>
+                <h3 class="text-sm font-semibold">Christopher West</h3>
+                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
+              </div>
+              <span
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
+                >★ 5</span
+              >
+            </div>
+            <p class="mt-3 text-sm text-gray-600">
+              Very happy with my purchase!
+            </p>
+          </article>
+          <article class="rounded-lg border border-gray-100 bg-pale p-4">
+            <div class="flex items-center gap-3">
+              <p
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 text-sm"
+              >
+                AG
+              </p>
+              <div>
+                <h3 class="text-sm font-semibold">Aubrey Garcia</h3>
+                <p class="text-[10px] text-gray-400">Apr 30, 2025</p>
+              </div>
+              <span
+                class="ml-auto rounded-md bg-navy px-2 py-1 text-xs bg-primary text-white"
+                >★ 4</span
+              >
+            </div>
+            <p class="mt-3 text-sm text-gray-600">Very satisfied!</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <div id="footer"></div>
+    <!-- <script type="module" src="../js/services/storage.service.js"></script> -->
+    <script type="module" src="../js/pages/product-details.js"></script>
+  </body>
+</html>

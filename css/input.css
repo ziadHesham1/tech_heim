@@ -2,6 +2,7 @@
 
 @import "tailwindcss";
 
+
 @import "./global/variables.css";
 @import "./global/theme.css";
 @import "./global/global.css" layer(base);
