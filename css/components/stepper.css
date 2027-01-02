@@ -11,7 +11,7 @@
   }
 
   :is(.step-active, .step-completed, .step-pending) svg {
-    @apply h-5 w-5 sm:h-10 sm:w-10;
+    @apply h-5 w-5 sm:h-8 sm:w-8;
   }
 
   .step-active {
@@ -23,8 +23,9 @@
   }
 
   .step-active svg {
-    @apply h-7 w-7 sm:h-10 sm:w-10;
+    @apply h-7 w-7 sm:h-11 sm:w-11;
   }
+  
 
   .step-completed {
     --step-completed-color: color-mix(in srgb, var(--primary) 55%, var(--background));

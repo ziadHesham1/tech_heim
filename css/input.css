@@ -13,6 +13,7 @@
     --color-secondary: var(--secondary);
     --color-background: var(--background);
     --color-foreground: var(--text);
+    --color-muted: var(--text-muted);
     --color-border: var(--border);
     --color-success: var(--success);
     --color-error: var(--error);
