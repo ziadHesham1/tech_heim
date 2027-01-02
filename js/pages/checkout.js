@@ -1,15 +1,12 @@
-import {
-  getProductById,
-  getProducts,
-  searchProducts,
-} from "../services/products.service.js";
+import { renderStepper } from "../components/stepper.js";
+import { renderPaymentDetails } from "../components/payment-details.js";
 
-const allProducts = await getProducts();
+document.getElementById("progress-stepper").innerHTML = renderStepper("checkout");
 
-const productId = new URLSearchParams(window.location.search).get("id");
-const product = allProducts.find((product) => product.id === Number(productId));
-if (!product) {
-  window.location.href = "/pages/404.html";
-}
-
-document.getElementsByTagName("h2")[0].innerHTML += ` ${product.title}`;
+// Sample amounts for the layout preview; replace with cart totals later.
+document.getElementById("payment-details").innerHTML = renderPaymentDetails({
+  subtotal: 519.52,
+  discount: 111.87,
+  shipping: 22.50,
+  buttonText: "Proceed to payment",
+});
