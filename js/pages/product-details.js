@@ -5,11 +5,26 @@ import {
 } from "../services/products.service.js";
 import { formatPrice, getFinalPrice } from "../utils/format.js";
 import { createProductCard } from "../components/product-card.js";
-import { getCartCount, addToCart } from "../services/cart.service.js";
+import { addToCart } from "../services/cart.service.js";
 import { showToast } from "../components/toast.js";
 import { updateCartCount } from "./products.js";
 updateCartCount();
 const CapitalizeString = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+const getElementsByClassName = (doc, className) => {
+  return doc.getElementsByClassName(className);
+};
+const getFirstElementByClassName = (doc, className) => {
+  return getElementsByClassName(doc, className)[0];
+};
+const getElementsByTagName = (doc, tagName) => {
+  return doc.getElementsByTagName(tagName);
+};
+const getFirstElementByTagName = (doc, tagName) => {
+  return getElementsByTagName(doc, tagName)[0];
+};
+const getElementById = (id) => {
+  return document.getElementById(id);
+};
 const DateFormatter = (date) =>
   new Date(date).toLocaleDateString("en-US", {
     month: "short",
@@ -29,15 +44,18 @@ const productBrand = CapitalizeString(product.brand);
 const productCategory = CapitalizeString(product.category);
 
 // product overview section
-const productOverview = document.getElementsByClassName("overview")[0];
+const productOverview = getFirstElementByClassName(document, "overview");
 
 // product images figure
-const productImages =
-  productOverview.getElementsByClassName("product-images")[0];
-const bigImage = productImages.getElementsByClassName("big-image")[0];
-const smallImagesContainer = productImages.getElementsByClassName(
+const productImages = getFirstElementByClassName(
+  productOverview,
+  "product-images",
+);
+const bigImage = getFirstElementByClassName(productImages, "big-image");
+const smallImagesContainer = getFirstElementByClassName(
+  productImages,
   "small-image-container",
-)[0];
+);
 
 bigImage.src = product.images[0];
 bigImage.alt = product.title;
@@ -60,7 +78,7 @@ for (let i = 0; i < product.images.length; i++) {
 
   smallImagesContainer.appendChild(image);
 }
-const images = document.getElementsByClassName("small-image");
+const images = getElementsByClassName(document, "small-image");
 for (let i = 0; i < images.length; i++) {
   images[i].addEventListener("click", () => {
     bigImage.src = `${images[i].src}`;
@@ -71,11 +89,11 @@ for (let i = 0; i < images.length; i++) {
 }
 
 // product info article
-const productInfo = productOverview.getElementsByClassName("product-info")[0];
+const productInfo = getFirstElementByClassName(productOverview, "product-info");
 
 // product-heading
-const productTitle = productInfo.getElementsByClassName("product-title")[0];
-const productRating = productInfo.getElementsByClassName("product-rating")[0];
+const productTitle = getFirstElementByClassName(productInfo, "product-title");
+const productRating = getFirstElementByClassName(productInfo, "product-rating");
 productTitle.textContent = product.title;
 productRating.innerHTML = `<span class="inline-flex items-center gap-1 bg-primary text-white text-xs px-2 py-1 rounded">
                 <span class="text-lg leading-none">★</span>
@@ -83,9 +101,10 @@ productRating.innerHTML = `<span class="inline-flex items-center gap-1 bg-primar
               </span>`;
 
 // product-highlights
-const productHighlights = productInfo
-  .getElementsByClassName("product-highlights")[0]
-  .getElementsByTagName("span");
+const productHighlights = getElementsByTagName(
+  getFirstElementByClassName(productInfo, "product-highlights"),
+  "span",
+);
 const highlightsArray = [
   `${product.availabilityStatus} ${product.stock > 0 ? "- " + product.stock + " left" : ""}`,
   product.warrantyInformation,
@@ -96,19 +115,27 @@ for (let i = 0; i < productHighlights.length; i++) {
   productHighlights[i].textContent = highlightsArray[i];
 }
 // product-meta
-const productMeta = productInfo
-  .getElementsByClassName("product-meta")[0]
-  .getElementsByTagName("dd");
+const productMeta = getElementsByTagName(
+  getFirstElementByClassName(productInfo, "product-meta"),
+  "dd",
+);
 productMeta[0].textContent = productBrand;
 productMeta[1].textContent = productCategory;
 
 // purchase-card aside
-const purchaseCard = productOverview.getElementsByClassName("purchase-card")[0];
-const originalPrice = purchaseCard.getElementsByClassName("original-price")[0];
-const currentPrice = purchaseCard.getElementsByClassName("current-price")[0];
-const discountPercentage = purchaseCard.getElementsByClassName(
+const purchaseCard = getFirstElementByClassName(
+  productOverview,
+  "purchase-card",
+);
+const originalPrice = getFirstElementByClassName(
+  purchaseCard,
+  "original-price",
+);
+const currentPrice = getFirstElementByClassName(purchaseCard, "current-price");
+const discountPercentage = getFirstElementByClassName(
+  purchaseCard,
   "discount-percentage",
-)[0];
+);
 
 if (product.discountPercentage > 0) {
   currentPrice.innerText = `${formatPrice(getFinalPrice(product))}`;
@@ -117,8 +144,7 @@ if (product.discountPercentage > 0) {
 } else {
   currentPrice.innerText = `${formatPrice(product.price)}`;
 }
-const buyNowButton = purchaseCard.getElementsByClassName("checkout")[0];
-const addToCartButton = purchaseCard.getElementsByClassName("add-to-cart")[0];
+const buyNowButton = getFirstElementByClassName(purchaseCard, "checkout");
 
 buyNowButton.addEventListener("click", () => {
   if (product.stock > 0) {
@@ -127,17 +153,10 @@ buyNowButton.addEventListener("click", () => {
     showToast("Product is out of stock!", "error");
   }
 });
-addToCartButton.addEventListener("click", () => {
-  if (addToCart(product)) {
-    showToast("Product added to cart successfully!", "success");
-    updateCartCount();
-  } else {
-    showToast("Product is out of stock!", "error");
-  }
-});
+
 // navigating the product details page
-const linksContainer = document.getElementById("sublinks");
-const links = linksContainer.getElementsByTagName("a");
+const linksContainer = getElementById("sublinks");
+const links = getElementsByTagName(linksContainer, "a");
 
 const setActiveLink = (index) => {
   links[(index + 1) % links.length].className =
@@ -169,12 +188,13 @@ window.addEventListener("scroll", () => {
 });
 
 // product details section
-const productDetails = document.getElementById("details");
-const productDescription = productDetails.getElementsByClassName(
+const productDetails = getElementById("details");
+const productDescription = getFirstElementByClassName(
+  productDetails,
   "product-description",
-)[0];
+);
 productDescription.innerText = product.description;
-const productSpecs = productDetails.getElementsByTagName("dd");
+const productSpecs = getElementsByTagName(productDetails, "dd");
 const specsArray = [
   productBrand,
   productCategory,
@@ -188,7 +208,7 @@ for (let i = 0; i < productSpecs.length; i++) {
 }
 
 // similar products section
-const similarProductsSection = document.getElementById("similar");
+const similarProductsSection = getElementById("similar");
 const similarProducts = allProducts
   .filter((p) => p.id !== product.id)
   .sort((a, b) => a.id - b.id)
@@ -207,11 +227,12 @@ const similarProducts = allProducts
 
 for (const similarProduct of similarProducts) {
   const productCard = createProductCard(similarProduct);
+  getElementsByTagName(productCard, "button")[0].classList.add("add-to-cart");
   similarProductsSection.appendChild(productCard);
 }
 
 // product reviews section
-const reviewsContainer = document.getElementById("reviewList");
+const reviewsContainer = getElementById("reviewList");
 const addReviewItem = (review) => {
   const reviewItem = `<article class="rounded-lg border border-gray-100 bg-pale p-4">
             <div class="flex items-center gap-3">
@@ -241,7 +262,7 @@ for (const review of product.reviews) {
   reviewsContainer.innerHTML += reviewItem;
 }
 
-const reviewForm = document.getElementById("reviewForm");
+const reviewForm = getElementById("reviewForm");
 
 reviewForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -261,8 +282,8 @@ reviewForm.addEventListener("submit", (e) => {
   updateStars(selectedRating);
 });
 
-const starsContainer = document.getElementById("starsContainer");
-const stars = starsContainer.getElementsByTagName("label");
+const starsContainer = getElementById("starsContainer");
+const stars = getElementsByTagName(starsContainer, "label");
 let selectedRating = 0;
 
 const updateStars = (selectedRating) => {
@@ -284,3 +305,17 @@ for (let i = 0; i < stars.length; i++) {
 starsContainer.addEventListener("mouseleave", () => {
   updateStars(selectedRating);
 });
+
+// handling cart buttons
+
+const addToCartButtons = getElementsByClassName(document, "add-to-cart");
+for (const button of addToCartButtons) {
+  button.addEventListener("click", () => {
+    if (addToCart(product)) {
+      showToast("Product added to cart successfully!", "success");
+      updateCartCount();
+    } else {
+      showToast("Product is out of stock!", "error");
+    }
+  });
+}
