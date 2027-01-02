@@ -1,9 +1,9 @@
 import {
-    categories,
-    getProducts,
-    searchProducts,
-    filterByValues,
-    sortProducts
+  categories,
+  getProducts,
+  searchProducts,
+  filterByValues,
+  sortProducts,
 } from "../services/products.service.js";
 
 import { addToCart, getCartCount } from "../services/cart.service.js";
@@ -11,237 +11,216 @@ import { createProductCard } from "../components/product-card.js";
 import { showToast } from "../components/toast.js";
 import { getFinalPrice, getDiscount } from "../utils/format.js";
 
-
-const byId = id => document.getElementById(id);
+const byId = (id) => document.getElementById(id);
 const pageSize = 18;
 
 let filters, search;
 let products = [];
 let ranges = [];
 
-
 // Update cart counter
-function updateCartCount() {
-    const badge = byId("cart-count");
+export function updateCartCount() {
+  const badge = byId("cart-count");
 
-    if (badge) {
-        badge.textContent = getCartCount();
-    }
+  if (badge) {
+    badge.textContent = getCartCount();
+  }
 }
-
 
 // Create a button
 function button(parent, text, action) {
-    const btn = document.createElement("button");
+  const btn = document.createElement("button");
 
-    btn.type = "button";
-    btn.textContent = text;
-    btn.addEventListener("click", action);
+  btn.type = "button";
+  btn.textContent = text;
+  btn.addEventListener("click", action);
 
-    parent.append(btn);
+  parent.append(btn);
 
-    return btn;
+  return btn;
 }
 
 // Category and brand checkboxes
 function addOptions(key, options) {
-    for (const [value, label] of options) {
+  for (const [value, label] of options) {
+    const count = products.filter((p) => p[key] === value).length;
 
-        const count = products.filter(p => p[key] === value).length;
+    const row = document.createElement("label");
+    row.className = "flex items-center gap-2 py-1";
 
-        const row = document.createElement("label");
-        row.className = "flex items-center gap-2 py-1";
+    const box = document.createElement("input");
 
-        const box = document.createElement("input");
+    box.type = "checkbox";
+    box.name = key;
+    box.value = value;
 
-        box.type = "checkbox";
-        box.name = key;
-        box.value = value;
+    row.append(box, `${label} (${count})`);
 
-        row.append(box, `${label} (${count})`);
-
-        byId(key).append(row);
-    }
+    byId(key).append(row);
+  }
 }
 
 // Categories navigation
 function addCategories() {
-    byId("categories").addEventListener("click", event => {
+  byId("categories").addEventListener("click", (event) => {
+    const tab = event.target.closest("button");
 
-        const tab = event.target.closest("button");
+    if (!tab) return;
 
-        if (!tab) return;
+    const boxes = filters.querySelectorAll('[name="category"]');
 
-        const boxes = filters.querySelectorAll('[name="category"]');
+    for (const box of boxes) {
+      box.checked = box.value === tab.dataset.key;
+    }
 
-        for (const box of boxes) {
-            box.checked = box.value === tab.dataset.key;
-        }
-
-        render();
-    });
+    render();
+  });
 }
 
 // Price, rating and discount filters
 function addRange(label, max, step, getValue) {
+  const template = byId("range-template");
+  const group = template.content.firstElementChild.cloneNode(true);
 
-    const template = byId("range-template");
-    const group = template.content.firstElementChild.cloneNode(true);
+  group.querySelector("summary").textContent = label;
 
-    group.querySelector("summary").textContent = label;
+  const inputs = group.querySelectorAll("input");
+  const track = group.querySelector(".slider");
 
-    const inputs = group.querySelectorAll("input");
-    const track = group.querySelector(".slider");
+  const [low, high, left, right] = inputs;
 
-    const [low, high, left, right] = inputs;
+  for (const input of inputs) {
+    input.min = 0;
+    input.max = max;
+    input.step = step;
 
-    for (const input of inputs) {
-        input.min = 0;
-        input.max = max;
-        input.step = step;
+    input.ariaLabel += " " + label + (input.type === "range" ? " slider" : "");
+  }
 
-        input.ariaLabel += " " + label +
-            (input.type === "range" ? " slider" : "");
+  low.defaultValue = left.defaultValue = 0;
+  high.defaultValue = right.defaultValue = max;
+
+  byId("ranges").append(group);
+
+  // Synchronize numbers and sliders
+  function sync(input) {
+    if (input === low) left.value = low.value || 0;
+    if (input === high) right.value = high.value || max;
+
+    // Prevent sliders from crossing
+    if (+left.value > +right.value) {
+      if (input === low || input === left) {
+        left.value = right.value;
+      } else {
+        right.value = left.value;
+      }
     }
 
-    low.defaultValue = left.defaultValue = 0;
-    high.defaultValue = right.defaultValue = max;
+    if (input !== low) low.value = left.value;
+    if (input !== high) high.value = right.value;
 
-    byId("ranges").append(group);
+    track.style.setProperty("--start", (left.value / max) * 100 + "%");
+    track.style.setProperty("--end", (right.value / max) * 100 + "%");
 
+    left.style.zIndex = +left.value === max ? 1 : 0;
+  }
 
-    // Synchronize numbers and sliders
-    function sync(input) {
+  function reset() {
+    left.value = 0;
+    right.value = max;
+    sync();
+  }
 
-        if (input === low) left.value = low.value || 0;
-        if (input === high) right.value = high.value || max;
+  group.addEventListener("input", (event) => sync(event.target));
+  group.addEventListener("focusout", () => sync());
 
-        // Prevent sliders from crossing
-        if (+left.value > +right.value) {
+  reset();
 
-            if (input === low || input === left) {
-                left.value = right.value;
-            } else {
-                right.value = left.value;
-            }
-        }
-
-        if (input !== low) low.value = left.value;
-        if (input !== high) high.value = right.value;
-
-        track.style.setProperty("--start", left.value / max * 100 + "%");
-        track.style.setProperty("--end", right.value / max * 100 + "%");
-
-        left.style.zIndex = +left.value === max ? 1 : 0;
-    }
-
-
-    function reset() {
-        left.value = 0;
-        right.value = max;
-        sync();
-    }
-
-    group.addEventListener("input", event => sync(event.target));
-    group.addEventListener("focusout", () => sync());
-
-    reset();
-
-    return { label, max, getValue, left, right, reset };
+  return { label, max, getValue, left, right, reset };
 }
-
 
 // Selected filter tags
 function chip(text, remove) {
-    button(byId("chips"), text + "  ×", () => {
-        remove();
-        render();
-    });
+  button(byId("chips"), text + "  ×", () => {
+    remove();
+    render();
+  });
 }
 
 // Search, filter and sort
 function getResults() {
+  const selected = new FormData(filters);
+  const keys = selected.getAll("category");
 
-    const selected = new FormData(filters);
-    const keys = selected.getAll("category");
+  // Search
+  let result = searchProducts(products, search.value);
 
-    // Search
-    let result = searchProducts(products, search.value);
+  // Category and brand
+  result = filterByValues(result, "category", keys);
+  result = filterByValues(result, "brand", selected.getAll("brand"));
 
-    // Category and brand
-    result = filterByValues(result, "category", keys);
-    result = filterByValues(result, "brand", selected.getAll("brand"));
+  // Active category
+  for (const tab of byId("categories").children) {
+    const key = tab.dataset.key;
 
+    tab.setAttribute(
+      "aria-pressed",
+      key === "all" ? !keys.length : keys.includes(key),
+    );
+  }
 
-    // Active category
-    for (const tab of byId("categories").children) {
+  // Selected filters
+  byId("chips").replaceChildren();
 
-        const key = tab.dataset.key;
+  for (const box of filters.querySelectorAll("[name]:checked")) {
+    const text = box.name === "category" ? categories[box.value] : box.value;
 
-        tab.setAttribute(
-            "aria-pressed",
-            key === "all" ? !keys.length : keys.includes(key)
-        );
-    }
+    chip(text, () => (box.checked = false));
+  }
 
-    // Selected filters
-    byId("chips").replaceChildren();
+  // Stock
+  const stock = byId("stock");
 
-    for (const box of filters.querySelectorAll("[name]:checked")) {
+  if (stock.checked) {
+    result = result.filter((p) => p.stock > 0);
 
-        const text = box.name === "category"
-            ? categories[box.value]
-            : box.value;
+    chip("In stock only", () => (stock.checked = false));
+  }
 
-        chip(text, () => box.checked = false);
-    }
+  // Price, rating and discount
+  for (const range of ranges) {
+    const min = +range.left.value;
+    const max = +range.right.value;
 
-    // Stock
-    const stock = byId("stock");
+    if (min === 0 && max === range.max) continue;
 
-    if (stock.checked) {
-        result = result.filter(p => p.stock > 0);
+    result = result.filter((product) => {
+      const value = range.getValue(product);
 
-        chip("In stock only", () => stock.checked = false);
-    }
+      return value >= min && value <= max;
+    });
 
-    // Price, rating and discount
-    for (const range of ranges) {
+    chip(`${range.label} ${min}–${max}`, range.reset);
+  }
 
-        const min = +range.left.value;
-        const max = +range.right.value;
-
-        if (min === 0 && max === range.max) continue;
-
-        result = result.filter(product => {
-
-            const value = range.getValue(product);
-
-            return value >= min && value <= max;
-        });
-
-        chip(`${range.label} ${min}–${max}`, range.reset);
-    }
-
-    // Sorting
-    return sortProducts(result, byId("sort").value);
+  // Sorting
+  return sortProducts(result, byId("sort").value);
 }
 
 // Product card
 function productCard(product) {
+  const card = createProductCard(product);
+  const cart = card.querySelector("[data-add-to-cart]");
 
-    const card = createProductCard(product);
-    const cart = card.querySelector("[data-add-to-cart]");
+  cart.disabled = product.stock <= 0;
 
-    cart.disabled = product.stock <= 0;
+  cart.style.cursor = cart.disabled ? "not-allowed" : "pointer";
 
-    cart.style.cursor = cart.disabled ? "not-allowed" : "pointer";
+  cart.ariaLabel = cart.disabled
+    ? "Out of stock"
+    : `Add ${product.title} to cart`;
 
-    cart.ariaLabel = cart.disabled
-        ? "Out of stock"
-        : `Add ${product.title} to cart`;
-
-    cart.innerHTML = `
+  cart.innerHTML = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
                 d="M2 3h3l3 13h11l3-10H6M9 20h1m8 0h1"
@@ -249,167 +228,159 @@ function productCard(product) {
         </svg>
     `;
 
-    // Add to cart
-    cart.addEventListener("click", () => {
+  // Add to cart
+  cart.addEventListener("click", () => {
+    try {
+      if (!addToCart(product)) {
+        return showToast("No more units available", "error");
+      }
 
-        try {
-            if (!addToCart(product)) {
-                return showToast("No more units available", "error");
-            }
+      updateCartCount();
 
-            updateCartCount();
-
-            showToast(product.title + " added to cart");
-
-        } catch {
-            showToast("Could not save your cart", "error");
-        }
-    });
-
-    // Laptop image size
-    if (product.category === "laptops") {
-        card.querySelector("img").classList.add("laptop-photo");
+      showToast(product.title + " added to cart");
+    } catch {
+      showToast("Could not save your cart", "error");
     }
+  });
 
-    return card;
+  // Laptop image size
+  if (product.category === "laptops") {
+    card.querySelector("img").classList.add("laptop-photo");
+  }
+
+  return card;
 }
 
 // Display products and pagination
 function render(page = 1) {
+  const result = getResults();
 
-    const result = getResults();
+  const start = (page - 1) * pageSize;
+  const visible = result.slice(start, start + pageSize);
 
-    const start = (page - 1) * pageSize;
-    const visible = result.slice(start, start + pageSize);
+  byId("grid").replaceChildren(...visible.map(productCard));
 
-    byId("grid").replaceChildren(...visible.map(productCard));
+  // Empty state
+  byId("status").textContent = result.length
+    ? ""
+    : "No products found. Try another search or clear your filters.";
 
-    // Empty state
-    byId("status").textContent = result.length
-        ? ""
-        : "No products found. Try another search or clear your filters.";
+  // Pagination
+  const pages = byId("pages");
+  const total = Math.ceil(result.length / pageSize);
 
-    // Pagination
-    const pages = byId("pages");
-    const total = Math.ceil(result.length / pageSize);
+  pages.replaceChildren();
 
-    pages.replaceChildren();
+  if (total <= 1) return;
 
-    if (total <= 1) return;
+  function go(number) {
+    render(number);
+    byId("catalog").scrollIntoView();
+  }
 
-    function go(number) {
-        render(number);
-        byId("catalog").scrollIntoView();
+  // Previous page
+  if (page > 1) {
+    button(pages, "←", () => go(page - 1)).ariaLabel = "Previous page";
+  }
+
+  // Page numbers
+  for (let i = 1; i <= total; i++) {
+    const btn = button(pages, i, () => go(i));
+
+    if (i === page) {
+      btn.setAttribute("aria-current", "page");
     }
+  }
 
-    // Previous page
-    if (page > 1) {
-        button(pages, "←", () => go(page - 1)).ariaLabel = "Previous page";
-    }
-
-    // Page numbers
-    for (let i = 1; i <= total; i++) {
-
-        const btn = button(pages, i, () => go(i));
-
-        if (i === page) {
-            btn.setAttribute("aria-current", "page");
-        }
-    }
-
-    // Next page
-    if (page < total) {
-        button(pages, "→", () => go(page + 1)).ariaLabel = "Next page";
-    }
+  // Next page
+  if (page < total) {
+    button(pages, "→", () => go(page + 1)).ariaLabel = "Next page";
+  }
 }
 
 // Load products from DummyJSON
 async function load() {
+  byId("retry").hidden = true;
+  byId("status").textContent = "Loading products…";
 
-    byId("retry").hidden = true;
-    byId("status").textContent = "Loading products…";
+  try {
+    products = await getProducts();
+  } catch {
+    byId("status").textContent = "Could not load products.";
+    byId("retry").hidden = false;
 
-    try {
-        products = await getProducts();
+    showToast("Unable to reach DummyJSON", "error");
 
-    } catch {
-        byId("status").textContent = "Could not load products.";
-        byId("retry").hidden = false;
+    return;
+  }
 
-        showToast("Unable to reach DummyJSON", "error");
+  // Categories
+  addCategories();
 
-        return;
-    }
+  addOptions("category", Object.entries(categories));
 
-   // Categories
-    addCategories();
+  // Unique brands
+  const brands = [
+    ...new Set(products.map((p) => p.brand).filter(Boolean)),
+  ].sort();
 
-    addOptions("category", Object.entries(categories));
+  addOptions(
+    "brand",
+    brands.map((name) => [name, name]),
+  );
 
-    // Unique brands
-    const brands = [
-        ...new Set(products.map(p => p.brand).filter(Boolean))
-    ].sort();
+  // Range filters
+  const maxPrice = Math.ceil(Math.max(2000, ...products.map(getFinalPrice)));
 
-    addOptions("brand", brands.map(name => [name, name]));
+  const maxDiscount = Math.max(20, ...products.map(getDiscount));
 
-    // Range filters
-    const maxPrice = Math.ceil(
-        Math.max(2000, ...products.map(getFinalPrice))
-    );
+  ranges = [
+    addRange("Price ($)", maxPrice, 0.01, getFinalPrice),
+    addRange("Rating", 5, 0.01, (p) => p.rating),
+    addRange("Discount (%)", maxDiscount, 1, getDiscount),
+  ];
 
-    const maxDiscount = Math.max(20, ...products.map(getDiscount));
+  // Events
+  search.addEventListener("input", () => render());
 
-    ranges = [
-        addRange("Price ($)", maxPrice, 0.01, getFinalPrice),
-        addRange("Rating", 5, 0.01, p => p.rating),
-        addRange("Discount (%)", maxDiscount, 1, getDiscount)
-    ];
+  filters.addEventListener("input", () => render());
 
-    // Events
-    search.addEventListener("input", () => render());
+  byId("sort").addEventListener("change", () => render());
 
-    filters.addEventListener("input", () => render());
+  filters.addEventListener("submit", (event) => event.preventDefault());
 
-    byId("sort").addEventListener("change", () => render());
+  // Clear all filters
+  filters.addEventListener("reset", () => {
+    search.value = "";
 
-    filters.addEventListener("submit", event => event.preventDefault());
+    ranges.forEach((range) => range.reset());
 
-    // Clear all filters
-    filters.addEventListener("reset", () => {
+    requestAnimationFrame(() => render());
+  });
 
-        search.value = "";
-
-        ranges.forEach(range => range.reset());
-
-        requestAnimationFrame(() => render());
-    });
-
-    render();
+  render();
 }
 
 // Initialize products page
 export function init() {
+  filters = byId("filters");
+  search = byId("search");
 
-    filters = byId("filters");
-    search = byId("search");
+  // Mobile filters
+  const toggle = byId("toggle");
 
-    // Mobile filters
-    const toggle = byId("toggle");
+  toggle.addEventListener("click", () => {
+    const hidden = filters.classList.toggle("hidden");
 
-    toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", !hidden);
+  });
 
-        const hidden = filters.classList.toggle("hidden");
+  // Retry loading
+  byId("retry").addEventListener("click", load);
 
-        toggle.setAttribute("aria-expanded", !hidden);
-    });
+  // Cart counter
+  updateCartCount();
 
-    // Retry loading
-    byId("retry").addEventListener("click", load);
-
-    // Cart counter
-    updateCartCount();
-
-    // Load products
-    return load();
+  // Load products
+  return load();
 }

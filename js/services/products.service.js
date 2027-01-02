@@ -1,88 +1,66 @@
 import { request } from "./api.service.js";
 import { getFinalPrice } from "../utils/format.js";
 
-
 // Product categories
 export const categories = {
-    smartphones: "Smartphones",
-    laptops: "Laptops",
-    tablets: "Tablets",
-    "mobile-accessories": "Mobile Accessories"
+  smartphones: "Smartphones",
+  laptops: "Laptops",
+  tablets: "Tablets",
+  "mobile-accessories": "Mobile Accessories",
 };
-
 
 // Get all products
 export async function getProducts() {
+  const responses = await Promise.all(
+    Object.keys(categories).map((key) =>
+      request(`products/category/${key}?limit=0`),
+    ),
+  );
 
-    const responses = await Promise.all(
-        Object.keys(categories).map(key =>
-            request(`products/category/${key}?limit=0`)
-        )
+  return responses
+    .flatMap((response) => response.products)
+    .sort(
+      (a, b) =>
+        Number(b.category === "laptops") - Number(a.category === "laptops"),
     );
-
-    return responses
-        .flatMap(response => response.products)
-        .sort((a, b) =>
-            Number(b.category === "laptops") -
-            Number(a.category === "laptops")
-        );
 }
-
 
 // Get one product
 export function getProductById(id) {
-    return request(`products/${id}`);
+  return request(`products/${id}`);
 }
-
 
 // Search products
 export function searchProducts(products, query) {
+  const words = query.toLowerCase().trim().split(/\s+/);
 
-    const words = query.toLowerCase().trim().split(/\s+/);
+  return products.filter((product) => {
+    const text = [product.title, product.brand, categories[product.category]]
+      .join(" ")
+      .toLowerCase();
 
-    return products.filter(product => {
-
-        const text = [
-            product.title,
-            product.brand,
-            categories[product.category]
-        ].join(" ").toLowerCase();
-
-        return words.every(word => text.includes(word));
-    });
+    return words.every((word) => text.includes(word));
+  });
 }
-
 
 // Filter by category or brand
 export function filterByValues(products, property, values) {
+  if (!values.length) return products;
 
-    if (!values.length) return products;
-
-    return products.filter(product =>
-        values.includes(product[property])
-    );
+  return products.filter((product) => values.includes(product[property]));
 }
-
 
 // Sort products
 export function sortProducts(products, sortBy) {
+  const compare = {
+    low: (a, b) => getFinalPrice(a) - getFinalPrice(b),
 
-    const compare = {
+    high: (a, b) => getFinalPrice(b) - getFinalPrice(a),
 
-        low: (a, b) =>
-            getFinalPrice(a) - getFinalPrice(b),
+    rating: (a, b) => b.rating - a.rating,
 
-        high: (a, b) =>
-            getFinalPrice(b) - getFinalPrice(a),
+    discount: (a, b) => b.discountPercentage - a.discountPercentage,
+  };
 
-        rating: (a, b) =>
-            b.rating - a.rating,
-
-        discount: (a, b) =>
-            b.discountPercentage - a.discountPercentage
-    };
-
-    return compare[sortBy]
-        ? [...products].sort(compare[sortBy])
-        : products;
+  return compare[sortBy] ? [...products].sort(compare[sortBy]) : products;
 }
