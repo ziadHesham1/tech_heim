@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart | Tech Heim</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <script type="module" src="../js/pages/cart.js"></script>
+  </head>
+  <body>
+    <main class="px-6 py-9">
+      <!--progress stepper generated in ../js/pages/stepper.js -->
+
+      <nav id="progress-stepper" class="relative mx-auto max-w-104">
+        <!-- The connector sits behind the step circles. -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-5 right-5 left-5 h-px sm:top-9 sm:right-9 sm:left-9 bg-neutral-400"
+        >
+          <span class="block h-full w-2/3 bg-primary/60"></span>
+        </div>
+        <ol
+          class="relative flex items-start justify-between text-[10px] sm:text-sm"
+        >
+          <li class="step-active">
+            <span>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 48 48">
+                <use href="../assets/icons/bag-happy.svg#cart"></use>
+              </svg>
+            </span>
+            <span>Cart</span>
+          </li>
+          <li class="step-pending" aria-current="step">
+            <span>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">
+                <use href="../assets/icons/truck.svg#checkout"></use>
+              </svg>
+            </span>
+            <span>Checkout</span>
+          </li>
+          <li class="step-pending">
+            <span>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">
+                <use href="../assets/icons/card.svg#payment"></use>
+              </svg>
+            </span>
+            <span>Payment</span>
+          </li>
+        </ol>
+      </nav>
+      <div
+        id="cart-layout"
+        class="flex flex-col items-center gap-6 lg:flex-row lg:items-start mt-6"
+      >
+        <!--cart items generated in ../js/pages/cart.js -->
+        <ul id="cart-items" class="w-full max-w-176"></ul>
+        <section
+          id="payment-details"
+          class="w-full max-w-176 lg:w-104 lg:shrink-0"
+        ></section>
+      </div>
+    </main>
+  </body>
+</html>
