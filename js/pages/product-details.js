@@ -3,34 +3,26 @@ import {
   getProducts,
   searchProducts,
 } from "../services/products.service.js";
-import { formatPrice, getFinalPrice } from "../utils/format.js";
+import {
+  formatPrice,
+  getFinalPrice,
+  DateFormatter,
+  CapitalizeString,
+} from "../utils/format.js";
 import { createProductCard } from "../components/product-card.js";
 import { addToCart } from "../services/cart.service.js";
 import { showToast } from "../components/toast.js";
 import { updateCartCount } from "./products.js";
+import {
+  getElementsByClassName,
+  getFirstElementByClassName,
+  getElementsByTagName,
+  getFirstElementByTagName,
+  getElementById,
+} from "../utils/documentUtils.js";
 updateCartCount();
-const CapitalizeString = (str) => str.charAt(0).toUpperCase() + str.slice(1);
-const getElementsByClassName = (doc, className) => {
-  return doc.getElementsByClassName(className);
-};
-const getFirstElementByClassName = (doc, className) => {
-  return getElementsByClassName(doc, className)[0];
-};
-const getElementsByTagName = (doc, tagName) => {
-  return doc.getElementsByTagName(tagName);
-};
-const getFirstElementByTagName = (doc, tagName) => {
-  return getElementsByTagName(doc, tagName)[0];
-};
-const getElementById = (id) => {
-  return document.getElementById(id);
-};
-const DateFormatter = (date) =>
-  new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+// const CapitalizeString = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
 const allProducts = await getProducts();
 
 //getting product id from url and fetching product details
@@ -227,7 +219,7 @@ const similarProducts = allProducts
 
 for (const similarProduct of similarProducts) {
   const productCard = createProductCard(similarProduct);
-  getElementsByTagName(productCard, "button")[0].classList.add("add-to-cart");
+  getFirstElementByTagName(productCard, "button").classList.add("add-to-cart");
   similarProductsSection.appendChild(productCard);
 }
 
